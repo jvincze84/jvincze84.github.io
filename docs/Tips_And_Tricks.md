@@ -269,7 +269,7 @@ systemctl daemon-reload
 ```
 
 Then restart the install.
-==REFERENCE:==
+**REFERENCE:**
 
 [https://technicalsanctuary.wordpress.com/2016/05/28/installing-cisco-anyconnect-vpn-on-ubuntu-16-04/]()
 
@@ -362,7 +362,7 @@ alter session set NLS_COMP=ANSI;
 alter session set NLS_SORT=BINARY_CI;
 ```
 
-==**REFERENCE:**==  
+**REFERENCE:**  
 
 [http://stackoverflow.com/questions/1031844/oracle-db-how-can-i-write-query-ignoring-case](http://stackoverflow.com/questions/1031844/oracle-db-how-can-i-write-query-ignoring-case)
 

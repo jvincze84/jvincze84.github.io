@@ -6,8 +6,9 @@ date: 2023-04-28
 
 # Upgrade PostgresSQL On Kubernetes With Job
 
-!!! danger
-    UNFINISHED POST!!!!
+> **Danger**
+>
+> UNFINISHED POST!!!!
 
 ## Preface
 
@@ -41,132 +42,134 @@ Kubernetes & OS:
 
 So I have a relatively old Postgres 12 server. 
 
-??? example "Deployment OLD"
-    ```yaml
-    kind: Deployment
-    apiVersion: apps/v1
-    metadata:
-      name: postgres
-      namespace: postgres
-    spec:
-      replicas: 1
-      selector:
-        matchLabels:
-          k8s-app: postgres
-      template:
-        metadata:
-          name: postgres
-          creationTimestamp: null
-          labels:
-            k8s-app: postgres
-        spec:
-          volumes:
-            - name: pgdata
-              persistentVolumeClaim:
-                claimName: pgdata
-          containers:
-            - name: postgres
-              image: postgres:12
-              env:
-                - name: TZ
-                  value: Europe/Budapest
-                - name: LC_ALL
-                  value: C.UTF-8
-                - name: POSTGRES_PASSWORD
-                  valueFrom:
-                    secretKeyRef:
-                      name: postgres
-                      key: admin-pass
-                - name: POSTGRES_USER
-                  value: admin
-                - name: PGDATA
-                  value: /var/lib/postgresql/data/pgdata
-              resources: {}
-              volumeMounts:
-                - name: pgdata
-                  mountPath: /var/lib/postgresql/data
-              terminationMessagePath: /dev/termination-log
-              terminationMessagePolicy: File
-              imagePullPolicy: IfNotPresent
-              securityContext:
-                privileged: false
-          restartPolicy: Always
-          terminationGracePeriodSeconds: 30
-          dnsPolicy: ClusterFirst
-          nodeSelector:
-            location: vps
-          securityContext: {}
-          schedulerName: default-scheduler
-      strategy:
-        type: Recreate
-      revisionHistoryLimit: 10
-      progressDeadlineSeconds: 600
-    ```
+> **Deployment OLD**
+>
+> ```yaml
+> kind: Deployment
+> apiVersion: apps/v1
+> metadata:
+>   name: postgres
+>   namespace: postgres
+> spec:
+>   replicas: 1
+>   selector:
+>     matchLabels:
+>       k8s-app: postgres
+>   template:
+>     metadata:
+>       name: postgres
+>       creationTimestamp: null
+>       labels:
+>         k8s-app: postgres
+>     spec:
+>       volumes:
+>         - name: pgdata
+>           persistentVolumeClaim:
+>             claimName: pgdata
+>       containers:
+>         - name: postgres
+>           image: postgres:12
+>           env:
+>             - name: TZ
+>               value: Europe/Budapest
+>             - name: LC_ALL
+>               value: C.UTF-8
+>             - name: POSTGRES_PASSWORD
+>               valueFrom:
+>                 secretKeyRef:
+>                   name: postgres
+>                   key: admin-pass
+>             - name: POSTGRES_USER
+>               value: admin
+>             - name: PGDATA
+>               value: /var/lib/postgresql/data/pgdata
+>           resources: {}
+>           volumeMounts:
+>             - name: pgdata
+>               mountPath: /var/lib/postgresql/data
+>           terminationMessagePath: /dev/termination-log
+>           terminationMessagePolicy: File
+>           imagePullPolicy: IfNotPresent
+>           securityContext:
+>             privileged: false
+>       restartPolicy: Always
+>       terminationGracePeriodSeconds: 30
+>       dnsPolicy: ClusterFirst
+>       nodeSelector:
+>         location: vps
+>       securityContext: {}
+>       schedulerName: default-scheduler
+>   strategy:
+>     type: Recreate
+>   revisionHistoryLimit: 10
+>   progressDeadlineSeconds: 600
+> ```
 
 As you can this is really simple Postgres deployment. 
 My new Postgres Deployment is very similar to this:
 
-??? example "Deployment NEW"
-    ```yaml
-    kind: Deployment
-    apiVersion: apps/v1
-    metadata:
-      name: postgres-v14
-      namespace: postgres
-    spec:
-      replicas: 1
-      selector:
-        matchLabels:
-          k8s-app: postgres-v14
-      template:
-        metadata:
-          name: postgres-v14
-          creationTimestamp: null
-          labels:
-            k8s-app: postgres-v14
-        spec:
-          volumes:
-            - name: pgdata-v14
-              persistentVolumeClaim:
-                claimName: pgdata-v14
-          containers:
-            - name: postgres-v14
-              image: postgres:14
-              env:
-                - name: TZ
-                  value: Europe/Budapest
-                - name: LC_ALL
-                  value: C.UTF-8
-                - name: POSTGRES_PASSWORD
-                  valueFrom:
-                    secretKeyRef:
-                      name: postgres
-                      key: admin-pass
-                - name: POSTGRES_USER
-                  value: pg-14-admin
-                - name: PGDATA
-                  value: /var/lib/postgresql/data/pgdata
-              resources: {}
-              volumeMounts:
-                - name: pgdata-v14
-                  mountPath: /var/lib/postgresql/data
-              terminationMessagePath: /dev/termination-log
-              terminationMessagePolicy: File
-              imagePullPolicy: IfNotPresent
-              securityContext:
-                privileged: false
-          restartPolicy: Always
-          terminationGracePeriodSeconds: 30
-          dnsPolicy: ClusterFirst
-          nodeSelector:
-            location: vps
-          securityContext: {}
-          schedulerName: default-scheduler
-      strategy:
-        type: Recreate
-      revisionHistoryLimit: 10
-      progressDeadlineSeconds: 600
-    ```
+> **Deployment NEW**
+>
+> ```yaml
+> kind: Deployment
+> apiVersion: apps/v1
+> metadata:
+>   name: postgres-v14
+>   namespace: postgres
+> spec:
+>   replicas: 1
+>   selector:
+>     matchLabels:
+>       k8s-app: postgres-v14
+>   template:
+>     metadata:
+>       name: postgres-v14
+>       creationTimestamp: null
+>       labels:
+>         k8s-app: postgres-v14
+>     spec:
+>       volumes:
+>         - name: pgdata-v14
+>           persistentVolumeClaim:
+>             claimName: pgdata-v14
+>       containers:
+>         - name: postgres-v14
+>           image: postgres:14
+>           env:
+>             - name: TZ
+>               value: Europe/Budapest
+>             - name: LC_ALL
+>               value: C.UTF-8
+>             - name: POSTGRES_PASSWORD
+>               valueFrom:
+>                 secretKeyRef:
+>                   name: postgres
+>                   key: admin-pass
+>             - name: POSTGRES_USER
+>               value: pg-14-admin
+>             - name: PGDATA
+>               value: /var/lib/postgresql/data/pgdata
+>           resources: {}
+>           volumeMounts:
+>             - name: pgdata-v14
+>               mountPath: /var/lib/postgresql/data
+>           terminationMessagePath: /dev/termination-log
+>           terminationMessagePolicy: File
+>           imagePullPolicy: IfNotPresent
+>           securityContext:
+>             privileged: false
+>       restartPolicy: Always
+>       terminationGracePeriodSeconds: 30
+>       dnsPolicy: ClusterFirst
+>       nodeSelector:
+>         location: vps
+>       securityContext: {}
+>       schedulerName: default-scheduler
+>   strategy:
+>     type: Recreate
+>   revisionHistoryLimit: 10
+>   progressDeadlineSeconds: 600
+> ```
 
 For better understanding here are the differences:
 
@@ -232,10 +235,10 @@ For better understanding here are the differences:
                securityContext:
 ```
 
-!!! danger
-    Do not use the same `POSTGRES_USER` for the old and new cluster. In my case the old postgres used `md5` auth, but the new `SCRAM-SHA-256`. 
-    In this situation you will overwrite the `admin` user's password, and won't be able to load the database, and login. Later in this post I'm going to write some details about this problem.
-
+> **Danger**
+>
+> Do not use the same `POSTGRES_USER` for the old and new cluster. In my case the old postgres used `md5` auth, but the new `SCRAM-SHA-256`.
+> In this situation you will overwrite the `admin` user's password, and won't be able to load the database, and login. Later in this post I'm going to write some details about this problem.
 
 **Kubernetes `Services`** (namespace: postgres)
 
@@ -311,38 +314,38 @@ The script has two modes depend on the first argument:
 
 #### Variables
 
-`PGDUMP_PATH`
+**`PGDUMP_PATH`**
 
-: **Mandatory** varible.
-  
-  * Used by: dump & load
-  * Where the dump file will be saved to, and load from.
-  * Must match in dump and load container.
+**Mandatory** varible.
 
-`PG_USER | PG_PASS | PG_HOST`
+* Used by: dump & load
+* Where the dump file will be saved to, and load from.
+* Must match in dump and load container.
 
-: **Mandatory** varibles.
+**`PG_USER | PG_PASS | PG_HOST`**
 
-  * Used by: dump
-  * Related to the old database.
-  * You may want to use Kubernetes `secret` instead of plain text here.
+**Mandatory** varibles.
 
-`NEW_PG_HOST`
+* Used by: dump
+* Related to the old database.
+* You may want to use Kubernetes `secret` instead of plain text here.
 
-: **Mandatory** varible.
+**`NEW_PG_HOST`**
 
-  * Used by: load
-  * Releted to the new database
+**Mandatory** varible.
 
-`NEW_PG_USER | NEW_PG_PASS`
+* Used by: load
+* Releted to the new database
 
-: **Optional But Recommended** variables.
+**`NEW_PG_USER | NEW_PG_PASS`**
 
-  * Used by: load
-  * Related to the new database
-  * If you skip to define these variables the script will use the `PG_USER | PG_PASS`. Despite I don't recommend to use the same user, you can do it if you know what you are doing.
-    - `NEW_PG_USER="${NEW_PG_USER:-${PG_USER}}"`
-    - `NEW_PG_PASS="${NEW_PG_PASS:-${PG_PASS}}"`
+**Optional But Recommended** variables.
+
+* Used by: load
+* Related to the new database
+* If you skip to define these variables the script will use the `PG_USER | PG_PASS`. Despite I don't recommend to use the same user, you can do it if you know what you are doing.
+  - `NEW_PG_USER="${NEW_PG_USER:-${PG_USER}}"`
+  - `NEW_PG_PASS="${NEW_PG_PASS:-${PG_PASS}}"`
 
 **Note About `PGDUMP_PATH` Usage**
 
@@ -359,9 +362,9 @@ Save the script to `/tmp/pg_dump.sh`, and run:
 kubectl -n postgres create cm pg-dump-script --from-file=pg_dump.sh=/tmp/pg_dump.sh
 ```
 
-!!! note
-    You can use other name for the cm and script, but if you do this, don't forget modify the Job as well.
-
+> **Note**
+>
+> You can use other name for the cm and script, but if you do this, don't forget modify the Job as well.
 
 ### Kubernetes Job
 
@@ -453,16 +456,18 @@ spec:
             claimName: pgdata-migrate
 ```
 
-!!! danger "READ IT CAREFULLY"
-    **ALWAYS DOUBLE CHECK `PG_HOST` AND `NEW_PG_HOST` VARIABLES!!! MAYBE THIS IS THE ONLY MISTAKE WITH WHICH YOU CAN DESTROY YOUR LIVE DATABASE!**
-    To avoid overwriting the database you may want to create and use a readonly user.
+> **READ IT CAREFULLY**
+>
+> **ALWAYS DOUBLE CHECK `PG_HOST` AND `NEW_PG_HOST` VARIABLES!!! MAYBE THIS IS THE ONLY MISTAKE WITH WHICH YOU CAN DESTROY YOUR LIVE DATABASE!**
+> To avoid overwriting the database you may want to create and use a readonly user.
 
-!!! tip
-    If the import process is failed for some reason, the easiest way to start over, is "reset" the new database:
-    * Scale the deployment to 0
-    * Delete the PVC
-    * Recreate the PVC
-    * Scale the deployment to 1
+> **Tip**
+>
+> If the import process is failed for some reason, the easiest way to start over, is "reset" the new database:
+> * Scale the deployment to 0
+> * Delete the PVC
+> * Recreate the PVC
+> * Scale the deployment to 1
 
 #### Containers
 
@@ -507,8 +512,9 @@ The Configmap itself which contains the bash script.
 
 I use this PersistentVolume to store the dump file. 
 
-!!! info
-    You can vary the ephemeral and pvc, but you need at least one of them. 
+> **Info**
+>
+> You can vary the ephemeral and pvc, but you need at least one of them.
 
 I think the Job is pretty straighforward, but you need to be extra careful to match all paths and volumes across the containers. 
 
@@ -520,7 +526,7 @@ In my case the old Postgres is relatively old (v12), and uses md5 hashing to sto
 
 Get into the old database, and check config:
 
-```bash linenums="1" hl_lines="10"
+```bash
 root@host:~# kubectl -n postgres exec -it postgres-795d9f59db-gl8rg -- /bin/bash
 root@postgres-795d9f59db-gl8rg:/# cd /var/lib/postgresql/data/pgdata/
 root@postgres-795d9f59db-gl8rg:/var/lib/postgresql/data/pgdata# cat pg_hba.conf  | grep -v \# | grep -v ^$
@@ -535,7 +541,7 @@ host all all all md5
 
 Do the same on the database:
 
-```bash linenums="1" hl_lines="10"
+```bash
 root@vps11:~# kubectl -n postgres exec -it postgres-v14-6659c6f47c-4jpzs -- /bin/bash
 root@postgres-v14-6659c6f47c-4jpzs:/# cd /var/lib/postgresql/data/pgdata/
 root@postgres-v14-6659c6f47c-4jpzs:/var/lib/postgresql/data/pgdata# cat pg_hba.conf  | grep -v \# | grep -v ^$

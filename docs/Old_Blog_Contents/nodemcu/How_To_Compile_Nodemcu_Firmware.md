@@ -1,8 +1,9 @@
-!!! caution
-    **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
-    
+> **Caution**
+>
+> **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
+
 # How To Compile Nodemcu Firmware
 
 In this post I will assist you through some easy steps on how to build NodeMCU firmware on your own. 
@@ -88,7 +89,7 @@ The point is the `export` line. Each time you want to compile NodeMCU firmware y
 Before you run make command there are some configuration to do.
 Configuration files:
 
-``` bash
+```bash
 /opt/nodemcu/nodemcu-firmware/app/include/user_config.h
 /opt/nodemcu/nodemcu-firmware/app/include/user_modules.h
 /opt/nodemcu/nodemcu-firmware/app/include/user_version.h

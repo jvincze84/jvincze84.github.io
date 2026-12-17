@@ -41,8 +41,9 @@ ghost:alpine
 
 In some seconds you can access Ghost on `http://localhost:3001`. I can't imagine easier or faster way to try out something.
 
-!!! note
-    The situation is more complicated, of coures, if you want to use external database, redis, etc in conjungtion with Ghost. But if you only want to test/try out Ghost it is the fastest way I think.
+> **Note**
+>
+> The situation is more complicated, of coures, if you want to use external database, redis, etc in conjungtion with Ghost. But if you only want to test/try out Ghost it is the fastest way I think.
 
 In most cases you can find a really good documentation about how to use a software with Docker. --> A lot of application have Dockerized version, but you can create own image, as well.
 
@@ -52,8 +53,9 @@ Docker can be useful even in a situation where you don't have root access to the
 
 What is Portainer?
 
-!!! quote
-    Portainer is a really nice web UI for Docker. Portainer is a lightweight management UI which allows you to easily manage your different Docker environments (Docker hosts or Swarm clusters). Portainer is meant to be as simple to deploy as it is to use.
+> **Quote**
+>
+> Portainer is a really nice web UI for Docker. Portainer is a lightweight management UI which allows you to easily manage your different Docker environments (Docker hosts or Swarm clusters). Portainer is meant to be as simple to deploy as it is to use.
 
 Official Install Documentation: [https://docs.portainer.io/v/ce-2.9/start/install/server/docker/linux](https://docs.portainer.io/v/ce-2.9/start/install/server/docker/linux)
 
@@ -79,10 +81,11 @@ Read about `latest` tag: [https://vsupalov.com/docker-latest-tag/](https://vsupa
 What is my biggest problem with the `latest` tag? The updates! For example: an application is installed to the Kubernetes cluster, with database dependency. A new version of the app come out and the `latest` tag will points to this newer version. Next time when the pod restarts (for some reason) the newer version will be deployed. If the new version has breaking changes (eg.: database scheme changes, or manual config needs), your app won't start (properly).  
 Or simply you don't want always use the latest version...
 
-!!! info
-    The situation above partially can be avoided with properly configured imagePullPolicy: [https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy](https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy)
-
-    Just partially because if the pod restarts in a node that don't have the image, alway  the `latest` image will be pulled...
+> **Info**
+>
+> The situation above partially can be avoided with properly configured imagePullPolicy: [https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy](https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy)
+>
+> Just partially because if the pod restarts in a node that don't have the image, alway  the `latest` image will be pulled...
 
 So I recommend not to use the `latest` tag.
 
@@ -112,10 +115,15 @@ Where the `10.5.0.2`  is the IP Address of your VPN interface (tun0,wg0,tailscal
 
 How does it look like:
 
-```bash title="Command"
+**Command**
+
+```bash
 docker ps --filter name=portainer
 ```
-```text title="Output"
+
+**Output**
+
+```text
 CONTAINER ID   IMAGE                           COMMAND        CREATED        STATUS        PORTS                                                          NAMES
 90ca6ef446e3   portainer/portainer-ce:latest   "/portainer"   43 hours ago   Up 43 hours   10.5.0.2:8000->8000/tcp, 10.5.0.2:9443->9443/tcp, 9000/tcp   portainer
 ```
@@ -149,10 +157,15 @@ By default there are three networks:
 
 What you see is equialent to `docker network ls` command:
 
-```bash title="Command"
+**Command**
+
+```bash
 docker network ls
 ```
-```text title="Output"
+
+**Output**
+
+```text
 NETWORK ID     NAME      DRIVER    SCOPE
 e15c0c8f8d67   bridge    bridge    local
 f728316f0193   host      host      local
@@ -161,10 +174,15 @@ f728316f0193   host      host      local
 
 If you need more details about a network use the `inspect` command:
 
-```bash title="Command"
+**Command**
+
+```bash
 docker inspect  e15c0c8f8d67
 ```
-```json title="Output"
+
+**Output**
+
+```json
 [
     {
         "Name": "bridge",
@@ -222,8 +240,9 @@ I want to emphasize two adventages:
 * User-defined bridges provide automatic DNS resolution between containers
 * You can enable manual container attachment
 
-!!! hint
-    Inside a docker network it is absolutely not recommended to use static IP addresses for containers. It is antipatern. Use the container's name instead of the IP address when you have to connect containers to each other and put them into the same network.
+> **Hint**
+>
+> Inside a docker network it is absolutely not recommended to use static IP addresses for containers. It is antipatern. Use the container's name instead of the IP address when you have to connect containers to each other and put them into the same network.
 
 Click on the "Add network" button.
 
@@ -233,8 +252,9 @@ Click on the "Add network" button.
 
 ![AddNet](/assets/images/1634214165.jpg)
 
-!!! info
-  **IP range:** Can differ from the Subnet. The containers will automatically get IP address from this range. (DHCP) Must be smaller than the entire Subnet.
+> **Info**
+>
+> **IP range:** Can differ from the Subnet. The containers will automatically get IP address from this range. (DHCP) Must be smaller than the entire Subnet.
 
 * **Enable manual container attachment:** Turn On
 
@@ -271,11 +291,16 @@ You can click on it and see all the details.
 Try out our new docker Registry:
 
 
-```bash title="Commands"
+**Commands**
+
+```bash
 docker tag registry:latest 127.0.0.1:49153/registry/registry:v1
 docker push 127.0.0.1:49153/registry/registry:v1
 ```
-```text title="Outptu"
+
+**Outptu**
+
+```text
 The push refers to repository [127.0.0.1:49153/registry/registry]
 6da1e15d5d7f: Pushed
 d385a2515a0f: Pushed
@@ -291,7 +316,7 @@ Unfortunately there is no easy way the list the images form the custom registry.
 
 At the moment we don't have any other choice than use the API:
 
-```text hl_lines="1 8" linenums="1"
+```text
 curl -s http://127.0.0.1:49153/v2/_catalog | jq
 {
   "repositories": [
@@ -327,13 +352,12 @@ Docker HUB link: [https://hub.docker.com/r/joxit/docker-registry-ui](https://hub
 * **Publish all exposed network ports to random host ports**: ON
 * **Publish Port** 18081 --> 80
 
-!!! important
-    You have to pull the image first, if you use always pull image: **==off==**
-    `docker pull joxit/docker-registry-ui` Or you can use the Portainer Image menu for pulling the image.
-
-    Do not use "Publish all exposed network ports to random host ports"! Every time the container restart new host port will be assigned!
-
-
+> **Important**
+>
+> You have to pull the image first, if you use always pull image: **off**
+> `docker pull joxit/docker-registry-ui` Or you can use the Portainer Image menu for pulling the image.
+>
+> Do not use "Publish all exposed network ports to random host ports"! Every time the container restart new host port will be assigned!
 
 #### Network
 
@@ -358,8 +382,9 @@ NGINX_PROXY_PASS_URL=http://registry:5000
 
 ![1634228818.jpg](/assets/images/1634228818.jpg)
 
-!!! warning
-    **In the above screenshot the port number is wrong at `REGISTRY_URL`. The correct one is: `REGISTRY_URL=http://localhost:18081`**
+> **Warning**
+>
+> **In the above screenshot the port number is wrong at `REGISTRY_URL`. The correct one is: `REGISTRY_URL=http://localhost:18081`**
 
 * **REGISTRY_URL**
 
@@ -377,7 +402,7 @@ The most important is attaching both the registry and registry-ui to the same ne
 
 For better understanding please see the following examples:
 
-```text hl_lines="1 7 8 14 15" linenums="1"
+```text
 docker ps
 CONTAINER ID   IMAGE                                 COMMAND                  CREATED          STATUS          PORTS                                                      NAMES
 dcbf77aa6492   joxit/docker-registry-ui:latest       "/docker-entrypoint.…"   11 minutes ago   Up 11 minutes   0.0.0.0:18081->80/tcp                                      registriy-ui
@@ -503,11 +528,13 @@ Creating registry    ... done
 
 You can stop the Stack with `docker-compose down` command. 
 
-!!! warning
-    You have to be in the directory which contains `docker-compose.yaml` file when running  `docker-compose` command
+> **Warning**
+>
+> You have to be in the directory which contains `docker-compose.yaml` file when running  `docker-compose` command
 
-??? tip
-    Do not mix using docker-compose and Portainer Stack, unless you are brave enough. It won't cause any tehcnical problem, but very confusing, I think.
+> **Tip**
+>
+> Do not mix using docker-compose and Portainer Stack, unless you are brave enough. It won't cause any tehcnical problem, but very confusing, I think.
 
 ### Stack With Git
 
@@ -521,9 +548,10 @@ Portainer has a great feature: We can use a git repository for creating stacks. 
 
 ![1634304270.jpg](/assets/images/1634304270.jpg)
 
-!!! tip
-    You can use any Git based repository not just Github (eg.: Self hosted [Gitea](https://gitea.io/en-us/))  
-    If your repository protected with username and password, don't forget to enable "Authentication" and provide you credentials.
+> **Tip**
+>
+> You can use any Git based repository not just Github (eg.: Self hosted [Gitea](https://gitea.io/en-us/))
+> If your repository protected with username and password, don't forget to enable "Authentication" and provide you credentials.
 
 ## Install Portainer On Kubernetes
 
@@ -593,10 +621,15 @@ kubectl apply -f https://openebs.github.io/charts/examples/local-hostpath/local-
 kubectl apply -f https://openebs.github.io/charts/examples/local-hostpath/local-hostpath-pod.yaml
 ```
 
-```bash title="Command"
+**Command**
+
+```bash
 kubectl get pvc
 ```
-```text title="Output"
+
+**Output**
+
+```text
 NAME                 STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS       AGE
 local-hostpath-pvc   Bound    pvc-dda89e6e-43e6-4552-8985-9564b95f5e9a   5G         RWO            openebs-hostpath   27m
 ```
@@ -606,10 +639,15 @@ local-hostpath-pvc   Bound    pvc-dda89e6e-43e6-4552-8985-9564b95f5e9a   5G     
 
 Portainer needs default Storage Class. But the `openebs-hostpath` is not annotated as default:
 
-```bash title="Command"
+**Command**
+
+```bash
 kubectl get sc
 ```
-```text title="Output"
+
+**Output**
+
+```text
 NAME               PROVISIONER        RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
 openebs-hostpath   openebs.io/local   Delete          WaitForFirstConsumer   false                  25m
 ```
@@ -623,10 +661,15 @@ kubectl patch storageclass openebs-hostpath -p '{"metadata": {"annotations":{"st
 
 And check again:
 
-```bash title="Command"
+**Command**
+
+```bash
 kubectl get sc
 ```
-```text title="Output"
+
+**Output**
+
+```text
 NAME                         PROVISIONER        RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
 openebs-hostpath (default)   openebs.io/local   Delete          WaitForFirstConsumer   false                  27m
 ```
@@ -640,10 +683,15 @@ kubectl apply -n portainer -f https://raw.githubusercontent.com/portainer/k8s/ma
 
 Now we have to figure out on which port the Portainer is accessible (nodePort):
 
-```bash title="Command"
+**Command**
+
+```bash
 kubectl -n portainer  get svc
 ```
-```text title="Outout"
+
+**Outout**
+
+```text
 NAME        TYPE       CLUSTER-IP    EXTERNAL-IP   PORT(S)                                         AGE
 portainer   NodePort   10.22.142.7   <none>        9000:30777/TCP,9443:30779/TCP,30776:30776/TCP   2m31s 
 ```

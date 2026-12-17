@@ -2,7 +2,7 @@
 
 ## Example: Elasticsearch Cluster
 
-```yaml linenums="1" hl_lines="24 70"
+```yaml
 kind: StatefulSet
 apiVersion: apps/v1
 metadata:
@@ -86,9 +86,9 @@ spec:
 
 
 `serviceName: es-cluster`
-:   **serviceName:** serviceName is the name of the service that governs this StatefulSet. This
-    service must exist before the StatefulSet, and is responsible for the
-    network identity of the set. Pods get DNS/hostnames that follow the
-    pattern: pod-specific-string.serviceName.default.svc.cluster.local where
-    "pod-specific-string" is managed by the StatefulSet controller.
+  **serviceName:** serviceName is the name of the service that governs this StatefulSet. This
+  service must exist before the StatefulSet, and is responsible for the
+  network identity of the set. Pods get DNS/hostnames that follow the
+  pattern: pod-specific-string.serviceName.default.svc.cluster.local where
+  "pod-specific-string" is managed by the StatefulSet controller.
 

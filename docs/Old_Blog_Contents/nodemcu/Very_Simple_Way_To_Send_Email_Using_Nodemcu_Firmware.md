@@ -1,9 +1,10 @@
 # Very Simple Way to Send Email Using NodeMCU firmware
 
-!!! caution
-    This page hasn't recently updated. Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
+> **Caution**
+>
+> This page hasn't recently updated. Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
 
 ## SMTP Server
 
@@ -193,13 +194,13 @@ Congratulations Vincze Janos, you just sent an email with Mailgun!  You are trul
 **There are some very important things:**
 
 * In the **header** part use your "raw" boundary value:  
-Content-Type: multipart/form-data; ==boundary=V1tS3eX4rA9sK6pV2nN2uD5zP7qP7uT5qV6lL0zI8pA4u==
+Content-Type: multipart/form-data; **boundary=V1tS3eX4rA9sK6pV2nN2uD5zP7qP7uT5qV6lL0zI8pA4u**
 * In the **body** part 
   * You have to place two `-` sign before each boundaries:  
-==--V1tS3eX4rA9sK6pV2nN2uD5zP7qP7uT5qV6lL0zI8pA4u==  
+**--V1tS3eX4rA9sK6pV2nN2uD5zP7qP7uT5qV6lL0zI8pA4u**  
 Content-Disposition: form-data; name="from"
   * **BUT** In case of the last boundary you have to add two `-` to the beginning and to the end of the boundary.:  
-==**--**V1tS3eX4rA9sK6pV2nN2uD5zP7qP7uT5qV6lL0zI8pA4u**--**==
+**--**V1tS3eX4rA9sK6pV2nN2uD5zP7qP7uT5qV6lL0zI8pA4u**--**
 
 ## Send An E-Mail :)
 

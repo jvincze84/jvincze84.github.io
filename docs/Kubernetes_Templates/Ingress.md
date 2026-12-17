@@ -2,7 +2,7 @@
 
 ## Nginx Ingress Class
 
-```yaml linenums="1"
+```yaml
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -25,7 +25,7 @@ spec:
 ```
 
 ## Kubernetes Dashboard
-```yaml linenums="1"
+```yaml
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -54,10 +54,11 @@ spec:
 
 ## `extensions/v1beta1`
 
-!!! attention
-    Deprecated Api Version
+> **Attention**
+>
+> Deprecated Api Version
 
-```yaml linenums="1"
+```yaml
 kind: Ingress
 apiVersion: extensions/v1beta1
 metadata:
@@ -76,7 +77,7 @@ spec:
 
 ## Nginx Ingress HTTPS backend
 
-```yaml linenums="1"
+```yaml
   annotations:
     kubernetes.io/ingress.class: nginx
     nginx.ingress.kubernetes.io/backend-protocol: HTTPS

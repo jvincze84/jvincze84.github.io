@@ -1,8 +1,9 @@
-!!! caution
-    **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
-    
+> **Caution**
+>
+> **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
+
 # Install mps-youtube console based youtube player
 
 Why do I need console based youtube player? The answer is very simple. When I'm working in my Workshop I want to listen music from youtube. OK. I know that there are uncountable way to listen music online. 
@@ -27,7 +28,7 @@ Here is the steps to install mps-youtube:
 Run `mpsyt`
 Type: `set player /usr/bin/mpv`
 
-==Reference:==
+**Reference:**
 
 * [https://github.com/mps-youtube/mps-youtube](https://github.com/mps-youtube/mps-youtube)
 

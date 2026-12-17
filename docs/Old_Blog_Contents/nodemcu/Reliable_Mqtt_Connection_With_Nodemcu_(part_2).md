@@ -1,8 +1,9 @@
-!!! caution
-    **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
-    
+> **Caution**
+>
+> **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
+
 # Reliable MQTT connection with NodeMCU (part 2)
 
 Thanks to "Modestas" post on [my previous article ](http://blog.vinczejanos.info/2016/09/29/reliable-mqtt-conenction-with-nodemcu/) now I will show you another solution to this topic, which is much easier to understand and simpler.
@@ -138,7 +139,7 @@ if isMqttAlive == false
     end
 end)
 ```
-==**REFERENCES:**==
+**REFERENCES:**
 
 * https://nodemcu.readthedocs.io/en/master/en/modules/mqtt/
 

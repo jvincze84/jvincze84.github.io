@@ -1,8 +1,9 @@
-!!! caution
-    **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
-    
+> **Caution**
+>
+> **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
+
 # Raspberry PI 3 As Wifi Range Extender
 
 
@@ -12,7 +13,7 @@ I have a Workshop in our backyard, and there are some ESPs inside. Unfortunately
 As I have wired LAN access (almost) everywhere in my house and even in my Workshop I was thinking about how to extend my Wifi range. OK. I know. There are a lot of possibilities to do it, but I wanted to choose the best and the most reliable way, and I wanted to use something I have already have.  
 I use a Mikrotik router with a lot of switches all around the house. Since I don't like Wifi networks I'm trying to connect as much devices as I can wired to my network, but the ESPs needs Wifi connection. There is a  Raspberry PI3 already running in the workshop so it is reasonable to use that. Of course the PI has Ethernet connection to my Mikrotik router. :)
 
-==Update:== I haven't published this post yet, and I've already had an update.   
+**Update:** I haven't published this post yet, and I've already had an update.   
 ~~To make it work was much easier than I thought.~~ --> To make it work was much complicated then I've ever thought and took more days. :(
 
 As you will see I faced a lot of problems. But I want to believe that this post will be helpful. 
@@ -47,10 +48,15 @@ iface br0 inet dhcp
 
 Now you should restart your PI, after that you can check your config:
 
-```bash title="Command"
+**Command**
+
+```bash
 brctl show
 ```
-```text title="Output"
+
+**Output**
+
+```text
 bridge name	bridge id		STP enabled	interfaces
 br0		8000.b827eb26993d	no		eth0
 ```
@@ -60,10 +66,16 @@ br0		8000.b827eb26993d	no		eth0
 First it is recommended to **check if your Wireless device supports AP mode** or not. It is only necessary for example if you are using an RPI which is older than PI3. (RPI3 has built-n WiFi chip, which supports AP mode.)
 
 * **Check your interface list**
-```bash title="Command"
+
+**Command**
+
+```bash
 iw dev  
 ```
-```text title="Output"
+
+**Output**
+
+```text
 phy#0
 	Interface wlan0
 		ifindex 3
@@ -74,10 +86,15 @@ phy#0
 
 You can see I have only one interface: `phy#0`. Here is an example when there are multiple interfaces:
 
-```bash title="Command"
+**Command**
+
+```bash
 iw dev  
 ```
-```text title="Output"
+
+**Output**
+
+```text
 phy#1
 	Interface wlan1
 		ifindex 4
@@ -96,10 +113,16 @@ phy#0
 ```
 
 * **Check "Supported interface modes"**
-```bash title="Command"
+
+**Command**
+
+```bash
 iw phy phy0 info
 ```
-```text title="Output"
+
+**Output**
+
+```text
 Wiphy phy0
 	max # scan SSIDs: 10
 	max scan IEs length: 2048 bytes
@@ -169,15 +192,16 @@ wpa_pairwise=CCMP
 rsn_pairwise=CCMP
 ```
 
-!!! warning
-	Use a channel which is different from the one your primary device uses.
+> **Warning**
+>
+> Use a channel which is different from the one your primary device uses.
 
 ![](/assets/images/2017/08/wirelessfreqchart.png)
 
 
 After the configuration file is created you can try to start hostapd.
 
-```bash hl_lines="1"
+```bash
 hostapd /etc/hostapd/hostapd.conf 
 Configuration file: /etc/hostapd/hostapd.conf
 Failed to create interface mon.wlan0: -95 (Operation not supported)
@@ -337,7 +361,7 @@ But nothing changed. :(
 
 It could be a solution to modify the script to restart hostapd daemon when ip address is renewed, but in case of long lease time I could lose the wifi connection for hours. (And I did not want to change a network parameter which affects my entire network and devices.)
 
-==NOTE:== After finding my final WA, I did not remove this script to make sure if the interface br0 get a new ip address hostapd will be restarted. (I don't know if it is necessary or not, but think this won't cause further problems.) 
+**NOTE:** After finding my final WA, I did not remove this script to make sure if the interface br0 get a new ip address hostapd will be restarted. (I don't know if it is necessary or not, but think this won't cause further problems.) 
 If you have more than one interface using dhcp to assign IP address you can write an "if" condition to specify the interface to check. Example:
 
 ```bash
@@ -387,7 +411,9 @@ Finally I set up a systemd timer:
 
 * **hostapd.timer**
 
-```text title="cat /lib/systemd/system/hostapd.timer"
+**cat /lib/systemd/system/hostapd.timer**
+
+```text
 [Unit]
 Description=Runs hostapd
 After=multi-user.target
@@ -426,11 +452,17 @@ User=root
 #WantedBy=multi-user.target
 ```
 Commands:
-```bash title="Command"
+
+**Command**
+
+```bash
 systemctl daemon-reload
 systemctl disable hostapd.service
 ```
-```text title="Output"
+
+**Output**
+
+```text
 Removed symlink /etc/systemd/system/multi-user.target.wants/hostapd.service.
 systemctl enable hostapd.timer
 Created symlink from /etc/systemd/system/multi-user.target.wants/hostapd.timer to /lib/systemd/system/hostapd.timer.
@@ -461,10 +493,15 @@ hostapd_cli all_sta | grep  -E '^([0-9|a-f|A-F]{2,2}\:?){6,6}'
 
 * **Check Connected Devices & Query MAC address on MIKROTIK router**
 
-```bash title="Command"
+**Command**
+
+```bash
 for MAC in $(hostapd_cli all_sta | grep  -E '^([0-9|a-f|A-F]{2,2}\:?){6,6}'); do echo "########## $MAC ##########" ; ssh admin@172.16.0.1 "ip dhcp-server lease print where mac-address=$MAC" ; done
 ```
-```text title="Output"
+
+**Output**
+
+```text
 ########## 60:01:94:08:31:48 ##########
 Flags: X - disabled, R - radius, D - dynamic, B - blocked
  # ADDRESS                                      MAC-ADDRESS       HO SER.. RA
@@ -472,16 +509,22 @@ Flags: X - disabled, R - radius, D - dynamic, B - blocked
 ```
 
 * **Check bridge interface**
-```bash title="Command"
+
+**Command**
+
+```bash
 brctl show
 ```
-```text title="Output"
+
+**Output**
+
+```text
 bridge name	bridge id		STP enabled	interfaces
 br0		8000.b827eb26993d	no		eth0
 							wlan0
 ```
 
-==NOTE:== If the hostapd have been started successfully you have to see WLAN0 in the interface list.
+**NOTE:** If the hostapd have been started successfully you have to see WLAN0 in the interface list.
 
 * **Analyze boot order**
 
@@ -578,7 +621,7 @@ iface wlan1 inet dhcp
 
 
 
-==**References:**==
+**References:**
 
 * [https://frillip.com/using-your-raspberry-pi-3-as-a-wifi-access-point-with-hostapd/](https://frillip.com/using-your-raspberry-pi-3-as-a-wifi-access-point-with-hostapd/)
 * [http://www.instructables.com/id/How-to-make-a-WiFi-Access-Point-out-of-a-Raspberry/](http://www.instructables.com/id/How-to-make-a-WiFi-Access-Point-out-of-a-Raspberry/)

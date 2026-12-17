@@ -1,9 +1,9 @@
-!!! caution
-    **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
+> **Caution**
+>
+> **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
 
-    
 # Logging MQTT data (subscription) to MySQL with Shell Script
 
 I have a several ESPs which are continuously logging humidity and temperature values. I've decided to save all data to a Mysql database for later use or analysis. 

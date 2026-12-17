@@ -1,10 +1,10 @@
 # Install Debian Jessie to Orange PI Plus 2
 
-!!! caution
-    This page hasn't recently updated. Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
-
+> **Caution**
+>
+> This page hasn't recently updated. Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
 
 Maybe you heard about Orange PI, and maybe you are interested in it.
 I bought this little board because it's specification, I thought it has to be faster then Raspberry PI2, and it has built-in wifi chip, etc. I love all of my RPI very much and I wanted to try OPI as well, but buying OPI wasn't my best choice of my life. 
@@ -17,8 +17,9 @@ The first thing I have to realize that Debian Jessie image cannot be downloaded 
 I strongly recommend [this forum](http://www.orangepi.cn/orangepibbsen/forum.php?mod=viewthread&tid=342) for everyone who wants to deal with OrangePI. 
 **In this post I will follow this guide.**
 
-!!! important
-    Most part of this post is by `ctrl+c` + `ctrl+v` from various other posts, I wrote this just for collecting things and give more help to others.
+> **Important**
+>
+> Most part of this post is by `ctrl+c` + `ctrl+v` from various other posts, I wrote this just for collecting things and give more help to others.
 
 First I installed a (clean) Debian (8.5) system on a [Virtualbox ](https://www.virtualbox.org/) machine.
 
@@ -37,7 +38,7 @@ sudo apt-get upgrade
 
 * Clone the git repository
  
-```bash 
+```bash
 cd /usr/src
 git clone https://github.com/loboris/OrangePi-BuildLinux
 ```
@@ -188,7 +189,7 @@ After the OPI boot the boot partition should be mounted on `/boot` or `/media/bo
 
 Advantage of using the first and second method is that you shouldn't connect your OPI to display, after flashing the image everything should be working.
 
-##### **==REFERENCES & LINKS==**
+##### **REFERENCES & LINKS**
 * [https://github.com/google/cloud-print-connector/wiki/Install](https://drive.google.com/file/d/0B4xTxuaiVCZyV3dUVEppTnZQeWs)
 * [https://github.com/google/cloud-print-connector/wiki/Build-from-source](https://drive.google.com/file/d/0B4xTxuaiVCZyV3dUVEppTnZQeWs)
 * [http://www.orangepi.cn/orangepibbsen/forum.php?mod=viewthread&tid=342](https://drive.google.com/file/d/0B4xTxuaiVCZyV3dUVEppTnZQeWs)

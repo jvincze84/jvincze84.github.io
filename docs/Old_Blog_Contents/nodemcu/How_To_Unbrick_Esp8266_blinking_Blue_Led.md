@@ -1,9 +1,9 @@
-!!! caution
-    **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
+> **Caution**
+>
+> **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
 
-    
 # How To Unbrick ESP8266 (Blinking Blue Led)
 
 ## TL;DR
@@ -106,7 +106,7 @@ drwxr-xr-x 15 nodemcu nodemcu   4096 Nov  1 11:28 ..
 
 I hope this post will be useful, and you will be able to unbrick your ESPs.
 
-==**REFERENCES:**==
+**REFERENCES:**
 
 * [http://jasiek.me/2015/04/28/unbricking-an-esp8266-with-flashing-led.html](http://jasiek.me/2015/04/28/unbricking-an-esp8266-with-flashing-led.html)
 * [http://www.electrodragon.com/w/ESP8266_AT_Commands](http://www.electrodragon.com/w/ESP8266_AT_Commands)

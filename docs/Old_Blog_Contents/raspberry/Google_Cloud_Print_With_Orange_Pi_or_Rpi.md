@@ -1,8 +1,9 @@
-!!! caution
-    **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
-    
+> **Caution**
+>
+> **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
+
 # Google Cloud Print With Orange PI (or RPI)
 
 
@@ -108,7 +109,7 @@ Go will download and install packages and dependencies.
 Q: What means `...`?
 A: if you want all packages in that repository, use `... `
 
-==**Reference:**==  
+**Reference:**  
 https://github.com/google/cloud-print-connector/wiki/Build-from-source
 Run automatically on system boot (systemd):
 https://github.com/google/cloud-print-connector/wiki/Run-Connector-Automatically-on-Boot
@@ -174,7 +175,7 @@ Run in the background:
 ### Run Automatically On boot
 
 If you want to start GCP at system boot follow these steps.
-**==Reference:==**  
+**Reference:**  
 https://github.com/google/cloud-print-connector/wiki/Run-Connector-Automatically-on-Boot
 
 * You can find a sample config file in `/opt/go/go1.6.3/src/src/github.com/google/cloud-print-connector/systemd` directory.
@@ -195,7 +196,7 @@ https://github.com/google/cloud-print-connector/wiki/Run-Connector-Automatically
 Done. :)
 Now everytime you restart your OPI GCP will start automatically.
 
-**==Update==**  
+**Update**  
 
 Unfortunately GCP can't start at boot time because of the following error:
 ```

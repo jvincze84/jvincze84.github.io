@@ -1,9 +1,9 @@
-!!! caution
-    **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
+> **Caution**
+>
+> **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
 
-    
 # Create Self Singet Certificate
 
 ## Easyest Way
@@ -26,7 +26,7 @@ And this method is useful when you want to use the same key with different certs
 * **Generate Private Key**  
 `openssl genrsa -des3 -out example.key 2048`  
 I recommend that create at lease 2048 bit key.  
-``` bash
+```bash
 openssl genrsa -des3 -out example.key 1024
 Generating RSA private key, 1024 bit long modulus
 ....++++++
@@ -123,7 +123,7 @@ This step is very similar to the previously mentioned.
   * Remove the Passphrase  
 `openssl rsa -in server1.key.org -out server1.key`  
 You will use this key on the server.  
-==**NOTE:**== You can see another config file: `config.cnf` This is necessary for the server key/crt. And please note that you can use `alt.names` in the configuration files. This is very useful if you have multiple domain names for one server or virtualhost. For example, you have two domain name: www.server.com and login.server.com. And these names are associated to one apache virtualhost: www.server.com -> ServerName and login.server.com -> ServerAlias.   
+**NOTE:** You can see another config file: `config.cnf` This is necessary for the server key/crt. And please note that you can use `alt.names` in the configuration files. This is very useful if you have multiple domain names for one server or virtualhost. For example, you have two domain name: www.server.com and login.server.com. And these names are associated to one apache virtualhost: www.server.com -> ServerName and login.server.com -> ServerAlias.   
 **Example Config File:**
 ```
 [req]

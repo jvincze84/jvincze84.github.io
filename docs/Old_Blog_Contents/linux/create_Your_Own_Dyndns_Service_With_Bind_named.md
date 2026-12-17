@@ -1,9 +1,9 @@
-!!! caution
-    **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
+> **Caution**
+>
+> **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
 
-    
 # Create Your Own DynDns Service with Bind (Named)
 
 ## 1. First you need to generate the private and public key
@@ -43,7 +43,7 @@ key dyn-key. {
 ```
 
 We have to stop here for some words. Where is the "secret" come from? 
-You can find this ==private== key in `Kdyn-key.+157+60890.private`.
+You can find this **private** key in `Kdyn-key.+157+60890.private`.
 In my case: 
 
 ```

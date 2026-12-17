@@ -52,14 +52,16 @@ Everything is well docomented and easy to follow.
 
 Kubernetes will leave Docker support so we will use Containerd as container runtime. 
 
-!!! info
-    Read more about Docker vs Kubernetes: [https://kubernetes.io/blog/2020/12/02/dont-panic-kubernetes-and-docker/](https://kubernetes.io/blog/2020/12/02/dont-panic-kubernetes-and-docker/)
+> **Info**
+>
+> Read more about Docker vs Kubernetes: [https://kubernetes.io/blog/2020/12/02/dont-panic-kubernetes-and-docker/](https://kubernetes.io/blog/2020/12/02/dont-panic-kubernetes-and-docker/)
 
 Before you start you may want to check the official Docker installation page: [https://docs.docker.com/engine/install/debian/](https://docs.docker.com/engine/install/debian/)
 
-!!! info
-    I know that I post a lot of link as references, but it is really important to understand how important is it to always read the official documentation.  
-    Almost all these installation steps are copy-pasted from the official sites. 
+> **Info**
+>
+> I know that I post a lot of link as references, but it is really important to understand how important is it to always read the official documentation.
+> Almost all these installation steps are copy-pasted from the official sites.
 
 * Install requirements
 
@@ -152,7 +154,7 @@ cp /etc/containerd/config.toml /etc/containerd/config.toml-orig
 
 ### Fix `crictl` error
 
-```text hl_lines="1" linenums="1"
+```text
 crictl ps
 FATA[0010] failed to connect: failed to connect: context deadline exceeded
 ```
@@ -205,19 +207,23 @@ echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.
 apt-get update
 ```
 
-!!! warning
-    Location of the keyring and the source has been changed. If you need older version please modify the url accordingly.
-    Example: `deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.27/deb/ /'`
-
-
+> **Warning**
+>
+> Location of the keyring and the source has been changed. If you need older version please modify the url accordingly.
+> Example: `deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.27/deb/ /'`
 
 Now we do some extra steps before installing the kubeadm. In the world of Kubernetes it is important to install the same version of kubeadm kubelet and kubectl. So fist we check the avaiable versions:
 
-```bash title="Command"
+**Command**
+
+```bash
 # apt-cache madison kubeadm | egrep '(1.22|1.21)'
 apt-cache madison kubeadm
 ```
-```text title="Output"
+
+**Output**
+
+```text
    kubeadm | 1.28.2-1.1 | https://pkgs.k8s.io/core:/stable:/v1.28/deb  Packages
    kubeadm | 1.28.1-1.1 | https://pkgs.k8s.io/core:/stable:/v1.28/deb  Packages
    kubeadm | 1.28.0-1.1 | https://pkgs.k8s.io/core:/stable:/v1.28/deb  Packages
@@ -231,14 +237,21 @@ apt-get install -y kubelet=1.28.1-1.1  kubeadm=1.28.1-1.1  kubectl=1.28.1-1.1
 apt-mark hold kubelet kubeadm kubectl
 ```
 
-!!! info
-    We don't want to update kubeadm, kubeclt and kubelet with system (os) updates (apt-get update & upgrade). Kubernetes update has its own process. Always be careful when update you base system, and never update these packages alongside with the underlying os.
+> **Info**
+>
+> We don't want to update kubeadm, kubeclt and kubelet with system (os) updates (apt-get update & upgrade). Kubernetes update has its own process. Always be careful when update you base system, and never update these packages alongside with the underlying os.
 
 **Check the installed version**
-```bash title="Command"
+
+**Command**
+
+```bash
 kubeadm version -o yaml
 ```
-```text title="Output"
+
+**Output**
+
+```text
 clientVersion:
   buildDate: "2023-08-24T11:21:51Z"
   compiler: gc
@@ -260,26 +273,32 @@ Check the breif help of the `kubeadm init` command:
 kubeadm init --help
 ```
 
-!!! caution
-    Disable SWAP before you start, otherwise you will get this error: `ERROR Swap]: running with swap on is not supported. Please disable swap`  
-    To do this remove the corresponding line from `/etc/fstab` and run `swapoff --all` command.
+> **Caution**
+>
+> Disable SWAP before you start, otherwise you will get this error: `ERROR Swap]: running with swap on is not supported. Please disable swap`
+> To do this remove the corresponding line from `/etc/fstab` and run `swapoff --all` command.
 
 **Options**
 
 * `--cri-socket /var/run/containerd/containerd.sock` --> We want to use Containerd as container runtime insted of the default docker.
 * `--service-cidr 10.22.0.0/16` and  `--pod-network-cidr 10.23.0.0/16` --> Really important to size well your internal Kubernets network. Be sure that none of these IP address ranges don't overlap your phisical network, VPN connection or each other. Since this is only a demo system it will be enough about 250 IP address for PODS and Services. 
 
-!!! warning
-    W0914 09:42:57.948845    4568 initconfiguration.go:120] **Usage of CRI endpoints without URL scheme is deprecated** and can cause kubelet errors in the future. Automatically prepending scheme "unix" to the "criSocket" with value "/var/run/containerd/containerd.sock". Please update your configuration!
+> **Warning**
+>
+> W0914 09:42:57.948845    4568 initconfiguration.go:120] **Usage of CRI endpoints without URL scheme is deprecated** and can cause kubelet errors in the future. Automatically prepending scheme "unix" to the "criSocket" with value "/var/run/containerd/containerd.sock". Please update your configuration!
 
+**Command**
 
-```bash linenums="1" title="Command"
+```bash
 kubeadm init \
 --cri-socket unix:///var/run/containerd/containerd.sock \
 --service-cidr 10.22.0.0/16 \
 --pod-network-cidr 10.23.0.0/16
 ```
-```text title="Output" linenums="1" hl_lines="57-63"
+
+**Output**
+
+```text
 [init] Using Kubernetes version: v1.28.2
 [preflight] Running pre-flight checks
 [preflight] Pulling images required for setting up a Kubernetes cluster
@@ -358,7 +377,7 @@ Beleve or not our Single node Kubernetes cluster is almost ready. :)
 
 Check it:
 
-```bash linenums="1"
+```bash
 mkdir -p $HOME/.kube
 sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
@@ -368,7 +387,7 @@ kubectl get nodes -o wide
 ```
 
 Output looks like this:
-```plain linenums="1"
+```plain
 NAME        STATUS   ROLES                  AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION   CONTAINER-RUNTIME
 singlek8s   Ready    control-plane,worker   21m   v1.28.1   172.16.1.70   <none>        Debian GNU/Linux 12 (bookworm)   6.1.0-12-amd64   containerd://1.6.22
 ```
@@ -381,10 +400,15 @@ It is beutiful, isn't it?
 I can say that this behavior is normal in case of newly installed Kubernetes cluster. Check the reaseon:
 
 
-```bash title="Command"
+**Command**
+
+```bash
 kubectl get pods --all-namespaces -o wide
 ```
-```text title="Output"
+
+**Output**
+
+```text
 NAMESPACE     NAME                                READY   STATUS    RESTARTS        AGE    IP            NODE        NOMINATED NODE   READINESS GATES
 kube-system   coredns-5dd5756b68-756n6            0/1     Pending   0               18s    <none>        <none>      <none>           <none>
 kube-system   coredns-5dd5756b68-l82qm            0/1     Pending   0               18s    <none>        <none>      <none>           <none>
@@ -406,12 +430,17 @@ As you can see that there are a lot of varions of network plugins. For this litt
 
 It is really simple to install, can be achieved with only one command:
 
-```bash title="Command"
+**Command**
+
+```bash
 # Depreaceted: kubectl apply -f "https://cloud.weave.works/k8s/net?k8s-version=$(kubectl version | base64 | tr -d '\n')"
 kubectl apply -f https://github.com/weaveworks/weave/releases/download/v2.8.1/weave-daemonset-k8s.yaml
 
 ```
-```text title="Output"
+
+**Output**
+
+```text
 serviceaccount/weave-net created
 clusterrole.rbac.authorization.k8s.io/weave-net created
 clusterrolebinding.rbac.authorization.k8s.io/weave-net created
@@ -422,10 +451,15 @@ daemonset.apps/weave-net created
 
 Check again the cluster:
 
-```bash title="Command"
+**Command**
+
+```bash
 kubectl get pods --all-namespaces -o wide
 ```
-```text title="Output"
+
+**Output**
+
+```text
 NAMESPACE     NAME                                READY   STATUS    RESTARTS        AGE     IP            NODE        NOMINATED NODE   READINESS GATES
 kube-system   coredns-5dd5756b68-756n6            1/1     Running   2 (6m11s ago)   17m     10.32.0.1     singlek8s   <none>           <none>
 kube-system   coredns-5dd5756b68-l82qm            1/1     Running   1 (9m29s ago)   17m     10.32.0.3     singlek8s   <none>           <none>
@@ -437,10 +471,15 @@ kube-system   kube-scheduler-singlek8s            1/1     Running   9 (7m30s ago
 kube-system   weave-net-68qbb                     2/2     Running   0               8m36s   172.16.1.70   singlek8s   <none>           <none>
 ```
 
-```bash title="Command"
+**Command**
+
+```bash
 kubectl get nodes -o wide
 ```
-```text title="Output"
+
+**Output**
+
+```text
 NAME        STATUS   ROLES                  AGE   VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION   CONTAINER-RUNTIME
 kube-test   Ready    control-plane,master   18m   v1.21.5   172.16.1.214   <none>        Debian GNU/Linux 11 (bullseye)   5.10.0-9-amd64   containerd://1.4.11
 ```
@@ -493,10 +532,16 @@ spec:
 ```
 
 **Check**
-```bash title="Command"
+
+**Command**
+
+```bash
 kubectl -n kube-system get pods
 ```
-```text title="Output"
+
+**Output**
+
+```text
 NAME                                READY   STATUS    RESTARTS   AGE
 coredns-558bd4d5db-l6gtq            1/1     Running   0          32m
 etcd-kube-test                      1/1     Running   0          33m
@@ -539,10 +584,16 @@ Edit the deployment `kubectl -n kube-system edit  deployment metrics-server` and
 ```
 
 **Check**
-```bash title="Command"
+
+**Command**
+
+```bash
 kubectl -n kube-system top pods
 ```
-```text title="Output"
+
+**Output**
+
+```text
 NAME                                CPU(cores)   MEMORY(bytes)   
 coredns-558bd4d5db-l6gtq            3m           18Mi            
 etcd-kube-test                      16m          41Mi            
@@ -576,8 +627,9 @@ kubectl get pods -n ingress-nginx \
   -l app.kubernetes.io/name=ingress-nginx --watch
 ```
 
-!!! warning
-    Do NOT deploy the latest version (v1.0.3)! It won't work with hostNetwork on Bare Metal installation. The address field will be blank even if you specify `--report-node-internal-ip-address` command line arguments. I've tried a lot of settings but none of them worked.
+> **Warning**
+>
+> Do NOT deploy the latest version (v1.0.3)! It won't work with hostNetwork on Bare Metal installation. The address field will be blank even if you specify `--report-node-internal-ip-address` command line arguments. I've tried a lot of settings but none of them worked.
 
 Wait for this line:
 ```plain
@@ -586,17 +638,23 @@ ingress-nginx-controller-6c68f5b657-hvfn9   1/1     Running             0       
 
 This is the default installation process. But at this point we have only NodePort service for incomming traffic:
 
-```bash title="Command"
+**Command**
+
+```bash
 kubectl -n ingress-nginx get services
 ```
-```text title="Ouptut"
+
+**Ouptut**
+
+```text
 NAME                                 TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)                      AGE
 ingress-nginx-controller             NodePort    10.22.0.78    <none>        80:30016/TCP,443:32242/TCP   104s
 ingress-nginx-controller-admission   ClusterIP   10.22.0.242   <none>        443/TCP                      104s
 ```
 
-!!! warning
-    Please read very carefully this documentation: [https://kubernetes.github.io/ingress-nginx/deploy/baremetal/](https://kubernetes.github.io/ingress-nginx/deploy/baremetal/)
+> **Warning**
+>
+> Please read very carefully this documentation: [https://kubernetes.github.io/ingress-nginx/deploy/baremetal/](https://kubernetes.github.io/ingress-nginx/deploy/baremetal/)
 
 This NodePort means that our NGinx ingress controller is accessible on every node in the cluster on `30016/TCP` and `32242/TCP`. It is OK if you planning to use these ports to access the applications inside the cluster.  
 Or you can install a reverse proxy somewehere in you physical network. This can be the Kubernetes host itself. Configuring a reverse proxy could be a pain, and it is not the subject of this article.
@@ -605,10 +663,15 @@ Or you can install a reverse proxy somewehere in you physical network. This can 
 
 To check the NGinx Ingress Controller you should use another machine in your network. Most of the time I use curl to check if web server is running or not, but you can use your browser instead.
 
-```bash title="Command"
+**Command**
+
+```bash
 curl -i http://172.16.1.214:30016 
 ```
-```text title="Output"
+
+**Output**
+
+```text
 HTTP/1.1 404 Not Found
 Date: Mon, 11 Oct 2021 10:11:40 GMT
 Content-Type: text/html
@@ -624,10 +687,15 @@ Connection: keep-alive
 </html>
 ```
 
-```bash title="Command"
+**Command**
+
+```bash
 curl -ik https://172.16.1.214:32242
 ```
-```text title="Ouptut"
+
+**Ouptut**
+
+```text
 HTTP/2 404 
 date: Mon, 11 Oct 2021 10:12:13 GMT
 content-type: text/html
@@ -646,20 +714,22 @@ strict-transport-security: max-age=15724800; includeSubDomains
 
 This is not the desired stat I want, I want to access my Ingresss Controller over the standard 80(http) and 443(https) ports, so choose the hostPort: [https://kubernetes.github.io/ingress-nginx/deploy/baremetal/#via-the-host-network](https://kubernetes.github.io/ingress-nginx/deploy/baremetal/#via-the-host-network)
 
-!!! caution
-    This setup absolutely not suitable for Production environment, but just enough for this demo.
+> **Caution**
+>
+> This setup absolutely not suitable for Production environment, but just enough for this demo.
 
 ```bash
 kubectl patch deployment/ingress-nginx-controller -n ingress-nginx \
 -p '{ "spec": { "template": { "spec": { "hostNetwork": true } } } }'
 ```
-!!! info
-    This command does't not effects the `Service`. If you want to check the config describe your pod with `kubectl -n ingress-nginx describe  $(kubectl -n ingress-nginx get pods -o name | grep  "ingress-nginx-controller")` command and look for this line `Host Ports:    80/TCP, 443/TCP, 8443/TCP`
 
+> **Info**
+>
+> This command does't not effects the `Service`. If you want to check the config describe your pod with `kubectl -n ingress-nginx describe  $(kubectl -n ingress-nginx get pods -o name | grep  "ingress-nginx-controller")` command and look for this line `Host Ports:    80/TCP, 443/TCP, 8443/TCP`
 
 **Check**
 
-```text hl_lines="1 8" linenums="1"
+```text
 curl -ikI https://172.16.1.70
 HTTP/2 404 
 date: Mon, 11 Oct 2021 10:29:13 GMT
@@ -684,8 +754,9 @@ For demonstration we deploy a Ghost (blog) instance.
 kubectl create deployment nginx-test --image=nginx:latest
 ```
 
-!!! note
-    Without explicitly specifying the namespace the pod will be created in the `default` namespace.
+> **Note**
+>
+> Without explicitly specifying the namespace the pod will be created in the `default` namespace.
 
 At this point we have a POD running, but we could not access it. First we need to create a `Service` object.
 
@@ -694,15 +765,21 @@ At this point we have a POD running, but we could not access it. First we need t
 kubectl create service clusterip nginx-test --tcp=80:80
 ```
 
-!!! important
-    Use the same name as the Deployment (ghost-test)! This will create the appropiate selector.
+> **Important**
+>
+> Use the same name as the Deployment (ghost-test)! This will create the appropiate selector.
 
 **Check the Service:**
 
-```bash title="Command"
+**Command**
+
+```bash
 kubectl describe svc nginx-test
 ```
-```text title="Output"
+
+**Output**
+
+```text
 Name:              nginx-test
 Namespace:         default
 Labels:            app=nginx-test
@@ -729,10 +806,15 @@ Endpoints:          10.32.0.5:80
 
 The IP address should point to the IP address of the Ghost POD:
 
-```bash title="Command"
+**Command**
+
+```bash
 kubectl get pods -o wide
 ```
-```text title="Output"
+
+**Output**
+
+```text
 NAME                          READY   STATUS    RESTARTS   AGE   IP          NODE        NOMINATED NODE   READINESS GATES
 nginx-test-5f4c58bccc-l5p9s   1/1     Running            0              82s     10.32.0.5   singlek8s   <none>           <none>
 ```
@@ -771,10 +853,15 @@ kubectl apply -f nginx-ingress.yaml
 
 **Check the ingress**
 
-```bash title="Command"
+**Command**
+
+```bash
 kubectl describe ingress nginx-web 
 ```
-```text title="Ouptut"
+
+**Ouptut**
+
+```text
 Name:             nginx-web
 Labels:           <none>
 Namespace:        default
@@ -791,7 +878,7 @@ Events:
   Type    Reason  Age                    From                      Message
   ----    ------  ----                   ----                      -------
   Normal  Sync    2m26s (x3 over 4m19s)  nginx-ingress-controller  Scheduled for sync
-```  
+```
 
 **Check With `curl`**
 
@@ -808,12 +895,12 @@ The above example works only if you overwrite the HTTP Host header with `'Host: 
 * You can set up your own DNS server. Maybe the easiest way is the DNSMasq, but Bind9 can be also a good alternative. (Bind maybe a bit robust for this purpose.) In this case you have to configure all of your clients to use the new DNS server. 
 * Since this is only a demo environment, a suitable solution can be to use your `hosts` file, but keep in mind that hosts file doesn't support wildcards, so you have to specify all host names one-by-one. The hosts file must be updated on all the host from where you want to access your Kubernetes Cluster.
 
-??? example
-    Hosts file location:
-
-    * Linux: `/etc/hosts`
-    * Windows: `Windows\System32\drivers\etc`  
-    
+> **Example**
+>
+> Hosts file location:
+>
+> * Linux: `/etc/hosts`
+> * Windows: `Windows\System32\drivers\etc`
 
 Now, we have a fully functional Single Node Kubernetes Cluster. 
 
@@ -828,10 +915,15 @@ kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v3.0.0-a
 
 Check if the pods are fine.
 
-```bash title="Command"
+**Command**
+
+```bash
 kubectl -n kubernetes-dashboard get pods
 ```
-```text title="Output"
+
+**Output**
+
+```text
 NAME                                                    READY   STATUS    RESTARTS   AGE
 kubernetes-dashboard-api-8586787f7-hmhmn                1/1     Running   0          35s
 kubernetes-dashboard-metrics-scraper-6959b784dc-669wh   1/1     Running   0          35s
@@ -842,10 +934,15 @@ kubernetes-dashboard-web-6b6d549b4-8bwhm                1/1     Running   0     
 
 **Check The Service**
 
-```bash title="Command"
+**Command**
+
+```bash
 kubectl -n kubernetes-dashboard describe  svc kubernetes-dashboard
 ```
-```text title="Output"
+
+**Output**
+
+```text
 Name:              kubernetes-dashboard-web
 Namespace:         kubernetes-dashboard
 Labels:            app.kubernetes.io/component=web
@@ -1005,8 +1102,9 @@ rules:
   - '*'
 ```
 
-!!! caution
-    Do NOT do this in Production system! This way you give cluster-admin role to kubernetes-dashboard ServiceAccount. Everybody who knows the token can do anything with your Kubernetes cluster!
+> **Caution**
+>
+> Do NOT do this in Production system! This way you give cluster-admin role to kubernetes-dashboard ServiceAccount. Everybody who knows the token can do anything with your Kubernetes cluster!
 
 ## CheatSheet
 
@@ -1053,7 +1151,7 @@ kubectl -n default exec -it ghost-test-66846549b5-qgcl8 -- /bin/bash
 
 # Or if no bash installed, you can try sh
 kubectl -n default exec -it ghost-test-66846549b5-qgcl8 -- /bin/sh
-```          
+```
 
 #### Pending PODS (nginx ingress)
 
@@ -1065,10 +1163,16 @@ ingress-nginx-controller-745c7c9f6c-m9q5q   1/1     Running   2          128m
 ```
 
 Events:
-```bash title="Command"
+
+**Command**
+
+```bash
 kubectl -n ingress-nginx get events
 ```
-```text title="Output"
+
+**Output**
+
+```text
 LAST SEEN   TYPE      REASON              OBJECT                                           MESSAGE
 34s         Warning   FailedScheduling    pod/ingress-nginx-controller-5f7bb7476d-2nhqc    0/1 nodes are available: 1 node(s) didn't have free ports for the requested pod ports.
 35s         Normal    SuccessfulCreate    replicaset/ingress-nginx-controller-5f7bb7476d   Created pod: ingress-nginx-controller-5f7bb7476d-2nhqc
@@ -1150,7 +1254,8 @@ kubectl -n default cp ghost-test-66846549b5-qgcl8:/var/lib/ghost/config.producti
 kubectl -n default cp ghost-test-66846549b5-qgcl8:/var/lib/ghost .
 ```
 
-??? warning
-    `kubectl -n default cp ghost-test-66846549b5-qgcl8:/var/lib/ghost .` <-- This will copy the conents of the directory. If you want to create the 'ghost' directory on the destination use: 
-
-    `kubectl -n default cp ghost-test-66846549b5-qgcl8:/var/lib/ghost ghost`
+> **Warning**
+>
+> `kubectl -n default cp ghost-test-66846549b5-qgcl8:/var/lib/ghost .` <-- This will copy the conents of the directory. If you want to create the 'ghost' directory on the destination use:
+>
+> `kubectl -n default cp ghost-test-66846549b5-qgcl8:/var/lib/ghost ghost`

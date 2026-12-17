@@ -41,7 +41,7 @@ Since the borg install procedure is always the same, I've done once and cloned t
 ### Install On Debian 11
 
 OS version:
-```plain linenums="1"
+```plain
 root@borg01:~# cat /etc/os-release
 PRETTY_NAME="Debian GNU/Linux 11 (bullseye)"
 NAME="Debian GNU/Linux"
@@ -95,19 +95,22 @@ IP Addresses:
 The borg-01 will be the server, it will store the backups.
 
 * Create User
-```bash linenums="1" title="Command"
+
+**Command**
+
+```bash
 useradd --shell /bin/bash --create-home  borg
 ```
 
 * Create SSH keys
-```bash linenums="1"
+```bash
 su borg -s /bin/bash
 ssh-keygen
 cat ~/.ssh/id_rsa.pub >~/.ssh/authorized_keys
 ```
 
 * Distribute the private key accross the other servers.
-```bash linenums="1"
+```bash
 mkdir .ssh
 cat <<EOF>~/.ssh/id_rsa
 -----BEGIN OPENSSH PRIVATE KEY-----
@@ -155,11 +158,16 @@ chmod 600 ~/.ssh/id_rsa
 ```
 
 Test:
-```bash  title="Command"
+
+**Command**
+
+```bash
 ssh borg@172.16.1.215
 ```
 
-```text title="Output"
+**Output**
+
+```text
 Linux borg-01 5.13.19-1-pve #1 SMP PVE 5.13.19-2 (Tue, 09 Nov 2021 12:59:38 +0100) x86_64
 
 The programs included with the Debian GNU/Linux system are free software;
@@ -174,11 +182,13 @@ borg@borg-01:~$
 
 Ok. It works well.
 
-!!! warning
-    Please keep your private key safe. Since this is a demo environment I don't care much the security. I storngly recommend to use individual keys for each host. This post is not about ssh key management, but Borg backup.
+> **Warning**
+>
+> Please keep your private key safe. Since this is a demo environment I don't care much the security. I storngly recommend to use individual keys for each host. This post is not about ssh key management, but Borg backup.
 
-!!! info
-    I'm using the `root` user on the clients, bacuse only the `root` account has access to the directories I want to backup.
+> **Info**
+>
+> I'm using the `root` user on the clients, bacuse only the `root` account has access to the directories I want to backup.
 
 ## Create & Mange Backups
 
@@ -192,10 +202,16 @@ export BORG_PASSCOMMAND="cat $HOME/.borg-passphrase"
 ```
 
 * Initialize
-```bash linenums="1" title="Command"
+
+**Command**
+
+```bash
 borg init -e repokey-blake2 borg@172.16.1.236:/home/borg/borg-02
 ```
-```text title="Output"
+
+**Output**
+
+```text
 By default repositories initialized with this version will produce security
 errors if written to with an older version (up to and including Borg 1.0.8).
 
@@ -209,14 +225,16 @@ Use "borg key export" to export the key, optionally in printable format.
 Write down the passphrase. Store both at safe place(s). 
 ```
 
-!!! caution
-    If you lose the passphrase (`~/.borg-passphrase`) you lose all of the backups, as well. So I do really recommend to keep it in a safe place, not just in the home directory!
+> **Caution**
+>
+> If you lose the passphrase (`~/.borg-passphrase`) you lose all of the backups, as well. So I do really recommend to keep it in a safe place, not just in the home directory!
 
 Repeat this step on all nodes you want to create backup.
 
-!!! important
-    There are two really important things to be kept in safe, the passphrase  and the key. I strongly recommend to save them to you password manager or keep them somewhere in really safe. 
-    
+> **Important**
+>
+> There are two really important things to be kept in safe, the passphrase  and the key. I strongly recommend to save them to you password manager or keep them somewhere in really safe.
+
 #### Manage Your Key And Passphrase
 
 I assume you are using password manager in any way, and hope this manager is not a plain text file. :) 
@@ -227,11 +245,16 @@ cat ~/.borg-passphrase  ; echo
 ```
 The key is bit more complicated. Fisrt see how to export:
 
-```bash title="Command" linenums="1"
+**Command**
+
+```bash
 borg key export borg@172.16.1.236:/home/borg/borg-02  /tmp/key
 cat /tmp/key
 ```
-```text title="Output" 
+
+**Output**
+
+```text
 BORG_KEY f968c50460d1ca7aaec9a8e2347a61fd286b26fb84adcaa6de7808966026b51e
 hqlhbGdvcml0aG2mc2hhMjU2pGRhdGHaAZ7vhs+Yzwxg9VgXxo95S5+ScE8RT3yY6elK5J
 KJKhfwz/YYJrGO6ZlDSpr9i+fnUI7qz6BfIxBLA6yILdcFVpOUuy99cDp79Uyc7wrIDnTV
@@ -248,34 +271,42 @@ s2VHKZJPL8BfecWndmVyc2lvbgE=
 
 If you can save this file as attachment  you are done. But not all password manager supports attachments, and the line brakes can be broken. In this case I recommend to use `base64`:
 
-```bash title="Command"
+**Command**
+
+```bash
 cat /tmp/key | base64 -w0 ; echo
 ```
-```text title="Output"
+
+**Output**
+
+```text
 Qk9SR19LRVkgZjk2OGM1MDQ2MGQxY2E3YWFlYzlhOGUyMzQ3YTYxZmQyODZiMjZmYjg0YWRjYWE2ZGU3ODA4OTY2MDI2YjUxZQpocWxoYkdkdmNtbDBhRzJtYzJoaE1qVTJwR1JoZEdIYUFaN3ZocytZend4ZzlWZ1h4bzk1UzUrU2NFOFJUM3lZNmVsSzVKCktKS2hmd3ovWVlKckdPNlpsRFNwcjlpK2ZuVUk3cXo2QmZJeEJMQTZ5SUxkY0ZWcE9VdXk5OWNEcDc5VXljN3dySURuVFYKc2swb2lRV0J0MzcxMHlNM2hKUUM4NFE2OWdycmlQckYwamR6Z1NDdkRLbitGTmZRUWdMVGduWU1hdnh4blhaRVNUU3RuZwp6ZnhNdGNKWk1naEVtMU1mZDhad1JURFhQZ3BGNXowM2JYeSs3RHJRL2J0eGdpVzhHK2g2REVjY0JES3ZmMG9BZkRPUHZICnNHZ0MyYUJxK2xxcFVjeGRJaHBkK0NaMEJ6RmtXQ01yUWtyM1FPaGxNYkd0a3FpN2E3OC9ySVllSldldnlXd09ETTdSdloKaTAxcXFickRvZmxrUkFnL0xpWTc2cDB3aTQ2bHM4QW5ueWd3OVJZN1l6T3E3K3hFdkltR1JZWFg1am9KOUxiMUdRM0VoMQo3TVNGRmRWUmZBWGJjQVVseVFYWitrL1R6eFpJRnc3WnNYdlFMMzNBRkQxTXd1WFZKZFhDSlpGdFdOVUQ5N0NkNWNUd0VxCmY2VDVBb2ZqSzZXQUlGNXFENFJHVkVvSDBYOCs3TUo2SUhDdThhUGJqbnFWTHZqUjlVYmlpN21TNWdDOUlSZGFONVQ2MWkKUGpOQzNMbThUanFMOFdsU2pxZnF2dTJCY3ppa2FHRnphTm9BSUwwWFNPRXZDZFE0Nk10Sk81L1E5OEoxbUVEc0M5dExWdgpPQlpaeStlbVhBcW1sMFpYSmhkR2x2Ym5QT0FBR0dvS1J6WVd4MDJnQWcvdFhrNXdScDVZWmxPSGR6bStHays4ZjVRaS9mCnMyVkhLWkpQTDhCZmVjV25kbVZ5YzJsdmJnRT0K
 ```
 
 Restore command: `echo -n [BASE64_STRING] | base64 -d`
 
-!!! tip
-    If you want to make the `base64` string smaller you can use `gzip`.  
-    **Encode**: `cat /tmp/key | gzip -c | base64`  
-    **Decode**: `echo -n [BASE64_STRING] | base64 -d | gunzip -c`
-    
-
+> **Tip**
+>
+> If you want to make the `base64` string smaller you can use `gzip`.
+> **Encode**: `cat /tmp/key | gzip -c | base64`
+> **Decode**: `echo -n [BASE64_STRING] | base64 -d | gunzip -c`
 
 ### Create Backups
 
-!!! important
-    Don't forget to export `BORG_PASSCOMMAND`  before you use `borg` command!  
-    `export BORG_PASSCOMMAND="cat $HOME/.borg-passphrase"`
+> **Important**
+>
+> Don't forget to export `BORG_PASSCOMMAND`  before you use `borg` command!
+> `export BORG_PASSCOMMAND="cat $HOME/.borg-passphrase"`
 
+**Command**
 
-
-```bash title="Command"
+```bash
 borg create --stats borg@172.16.1.236:/home/borg/borg-02::firstBackup /root /etc /home /opt
 ```
-```text title="Output"
+
+**Output**
+
+```text
 ------------------------------------------------------------------------------
 Archive name: firstBackup
 Archive fingerprint: 882ed726a7115928149aa438af4b78f09d322a34c17dd65f0bf7ce537092ee1b
@@ -296,10 +327,15 @@ Chunk index:                     424                  434
 
 Create another backup:
 
-```bash title="Command"
+**Command**
+
+```bash
 borg create --stats borg@172.16.1.236:/home/borg/borg-02::secondBackup /root /etc /home /opt /var/log/
 ```
-```txt title="Output"
+
+**Output**
+
+```txt
 ------------------------------------------------------------------------------
 Archive name: secondBackup
 Archive fingerprint: f61a6d2ce46fc6433a6cfa9cdb1f146933f897c6bce769d071644e7117684cd9
@@ -321,19 +357,31 @@ Chunk index:                     458                  898
 ### Check & List Backups
 
 * List Backups 
-```bash title="Command"
+
+**Command**
+
+```bash
 borg list borg@172.16.1.236:/home/borg/borg-02
 ```
-```text title="Output"
+
+**Output**
+
+```text
 firstBackup                          Sat, 2021-12-11 17:43:09 [882ed726a7115928149aa438af4b78f09d322a34c17dd65f0bf7ce537092ee1b]
 secondBackup                         Sat, 2021-12-11 17:44:53 [f61a6d2ce46fc6433a6cfa9cdb1f146933f897c6bce769d071644e7117684cd9]
 ```
 
 * Check The Conent Of A Backup
-```bash title="Command"
+
+**Command**
+
+```bash
 borg list borg@172.16.1.236:/home/borg/borg-02::secondBackup
 ```
-```text title="Output"
+
+**Output**
+
+```text
 drwx------ root   root          0 Sat, 2021-12-11 17:36:41 root
 -rw-r--r-- root   root        161 Tue, 2019-07-09 12:05:50 root/.profile
 -rw-r--r-- root   root        571 Sat, 2021-04-10 22:00:00 root/.bashrc
@@ -349,14 +397,20 @@ drwx------ root   root          0 Sat, 2021-12-11 17:26:32 root/.ssh
 ### Extact Content
 
 For example we want to restore the home direcrory from the `secondBackup`.
-```bash title="Command"
+
+**Command**
+
+```bash
 cd /tmp
 mkdir restore
 cd restore
 borg extract borg@172.16.1.236:/home/borg/borg-02::secondBackup home
 find
 ```
-```text title="Output"
+
+**Output**
+
+```text
 .
 ./home
 ./home/user
@@ -376,11 +430,17 @@ borg mount borg@172.16.1.236:/home/borg/borg-02::secondBackup /mnt
 ```
 
 Check:
-```bash title="Command"
+
+**Command**
+
+```bash
 cd /mnt/
 ls -la
 ```
-```text title="Output"
+
+**Output**
+
+```text
 total 4
 drwxr-xr-x  1 root root    0 Dec 11 18:01 .
 drwxr-xr-x 18 root root 4096 Nov 21 13:38 ..
@@ -418,8 +478,9 @@ Daily 1:   2021-12-11T02:00:01                  Sat, 2021-12-11 02:00:03 [e0385e
 
 ```
 
-!!! info
-    My script creates backup on every day at 02:00am.
+> **Info**
+>
+> My script creates backup on every day at 02:00am.
 
 * `keep-daily` --> keeps the last backup of each day. 
 * `keep-weekly` --> keeps the last backup from the last `n` Sunday
@@ -452,11 +513,15 @@ borg list ${REPO_PATH}
 
 This script write logs to the `syslog`:
 
-```bash title="Command"
+**Command**
+
+```bash
 cat /var/log/syslog | grep 'borgbackup'
 ```
 
-```text title="Output"
+**Output**
+
+```text
 Dec 11 18:23:56 borg-02 borgbackup[4557]: ==================== Creating Backup ====================
 Dec 11 18:23:58 borg-02 borgbackup[4557]: ------------------------------------------------------------------------------
 Dec 11 18:23:58 borg-02 borgbackup[4557]: Archive name: 2021-12-11T18:23:56
@@ -502,16 +567,16 @@ After configuring `rclone` you can upload the backups to Google Dirve from your 
 rclone sync -P /home/borg/ gdrive:/borgbackup
 ```
 
-!!! quote
-    Sync the source to the destination, changing the destination
-    only.  Doesn't transfer unchanged files, testing by size and
-    modification time or MD5SUM.  Destination is updated to match
-    source, including deleting files if necessary.
+> **Quote**
+>
+> Sync the source to the destination, changing the destination
+> only.  Doesn't transfer unchanged files, testing by size and
+> modification time or MD5SUM.  Destination is updated to match
+> source, including deleting files if necessary.
 
-
-!!! info
-    Since all of the backups are encrypted we don't need to bother with extra encryption or password protection. 
-
+> **Info**
+>
+> Since all of the backups are encrypted we don't need to bother with extra encryption or password protection.
 
 There are two disadvantages over Duplicati from my point of view: 
 

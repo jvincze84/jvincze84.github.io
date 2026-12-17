@@ -1,8 +1,9 @@
-!!! caution
-    **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
-    
+> **Caution**
+>
+> **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
+
 I have an old but working Samsung ML1510 printer, and everytime I want to print something I have to turn on my old desktop PC, copy my doc(s) to it and  start printing from it. So I have decided to make my old printer able to work over wireless. 
 
 My goals:  
@@ -52,8 +53,10 @@ So I created a local tunnel from another linux box in my network:
 ```
 ssh 172.16.0.210 -L 1631:localhost:631
 ```
-!!! note
-	I used port 1631 because non-root user can not bind port under 1025. 
+
+> **Note**
+>
+> I used port 1631 because non-root user can not bind port under 1025. 
 
 * Install CUPS:
 ```

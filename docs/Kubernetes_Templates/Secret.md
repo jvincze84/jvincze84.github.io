@@ -8,10 +8,15 @@ kubectl -n default create secret generic test-password --from-literal=pass=vqMSr
 
 ### Check
 
-```bash title="Command"
+**Command**
+
+```bash
 kubectl -n default get secret test-password -o yaml
 ```
-```yaml linenums="1" title="Output"
+
+**Output**
+
+```yaml
 apiVersion: v1
 data:
   pass: dnFNU3I0OVB5aW11YlVESUd4dkE=
@@ -29,7 +34,7 @@ type: Opaque
 
 First Create a patch file:
 
-```yaml linenums="1"
+```yaml
 cat <<EOF>/tmp/patch.yaml
 spec:
   template:
@@ -54,7 +59,7 @@ kubectl -n default patch deployment debian-test --patch-file /tmp/patch.yaml
 
 ### Patch File
 
-```yaml linenums="1"
+```yaml
 cat <<EOF>/tmp/patch.yaml
 spec:
   template:
@@ -81,11 +86,16 @@ kubectl -n default patch deployment debian-test --patch-file /tmp/patch.yaml
 ### Check (Inside The Container)
 
 
-```bash title="Commands"
+**Commands**
+
+```bash
 find /etc/foo/
 cat /etc/foo/pass ; echo
 ```
-```text title="Ouptuts"
+
+**Ouptuts**
+
+```text
 # find
 /etc/foo/
 /etc/foo/..data
@@ -101,7 +111,7 @@ vqMSr49PyimubUDIGxvA
 
 ### Patch File
 
-```yaml linenums="1" hl_lines="11 16"
+```yaml
 cat <<EOF>/tmp/patch.yaml
 spec:
   template:
@@ -130,14 +140,20 @@ kubectl -n default patch deployment debian-test --patch-file /tmp/patch.yaml
 
 ### Check (Inside The Container)
 
-!!! info
-    See the highlighted lines in the patch file and below.
+> **Info**
+>
+> See the highlighted lines in the patch file and below.
 
-```bash title="Commands" hl_lines="2"
+**Commands**
+
+```bash
 find /etc/bar/ -ls
 cat /etc/bar/custompath/password  ; echo 
 ```
-```text title="Ouptuts" linenums="1" 
+
+**Ouptuts**
+
+```text
 # find /etc/bar/ -ls
 925320365      0 drwxrwxrwt   3 root     root          100 Mar 29 11:08 /etc/bar/
 925316004      0 lrwxrwxrwx   1 root     root           31 Mar 29 11:08 /etc/bar/..data -> ..2022_03_29_11_08_55.729800752

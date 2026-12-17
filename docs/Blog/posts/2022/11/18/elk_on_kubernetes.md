@@ -55,7 +55,7 @@ chown 1000:1000 /tmp/es-certs
 
 * Create the `instances.yml` file.
 
-```bash linenums="1"
+```bash
 cat <<EOF>/tmp/es-certs/instances.yml
 instances:
 - name: elastic-0
@@ -82,12 +82,11 @@ instances:
 EOF
 ```
 
-!!! Important
-    
-    The `- name: elastic-0` is must mach the StatefulSet name plus the sequence number appended by dash.
-    The DNS (`- name: elastic-1 ... elastic-n`) name must mach the name of StatfulSet: `metadata.name: elastic` and the headless service name. [STATFULSET_NAME]-[NUMBER].[STATEFUL_SERVICE_NAME]
-    The third DNS record is the neme of the Kubernetes (headless) Service. This will be used for Kubernetes internal use, for example for Kibana.
-    
+> **Important**
+>
+> The `- name: elastic-0` is must mach the StatefulSet name plus the sequence number appended by dash.
+> The DNS (`- name: elastic-1 ... elastic-n`) name must mach the name of StatfulSet: `metadata.name: elastic` and the headless service name. [STATFULSET_NAME]-[NUMBER].[STATEFUL_SERVICE_NAME]
+> The third DNS record is the neme of the Kubernetes (headless) Service. This will be used for Kubernetes internal use, for example for Kibana.
 
 * Generate the certificates
 
@@ -100,7 +99,7 @@ docker run -v /tmp/es-certs:/usr/share/elasticsearch/config/certs -it --rm docke
 Run the following commands inside the container:
 
 
-```bash linenums="1"
+```bash
 # Generate CA certificates
 bin/elasticsearch-certutil ca --silent --pem -out config/certs/ca.zip
 unzip config/certs/ca.zip -d config/certs
@@ -135,7 +134,7 @@ After the certificate generation your folder and file should look like that:
 
 * Move all files to the `/tmp/es-certs/`
 
-```bash linenums="1"
+```bash
 cd /tmp/es-certs
 find . -mindepth 2 -maxdepth 2 -type f -ls -exec mv "{}" . \;
 find . -mindepth 1 -maxdepth 1 -type d -ls -exec rmdir "{}" \;
@@ -143,7 +142,7 @@ find . -mindepth 1 -maxdepth 1 -type d -ls -exec rmdir "{}" \;
 
 Now your folder should be similar to this:
 
-```plain linenums="1"
+```plain
 total 56
 drwxr-xr-x  2 vinyo vinyo 4096 Nov 18 14:07 .
 drwxrwxrwt 25 root  root  4096 Nov 18 14:08 ..
@@ -164,7 +163,7 @@ drwxrwxrwt 25 root  root  4096 Nov 18 14:08 ..
 
 * Certificates
 
-```bash linenums="1"
+```bash
 # Create the Namespace
 kubectl create ns logging
 
@@ -187,8 +186,124 @@ You will use this username/password to login to Kiabana.
 
 ### StatefulSet 
 
-```yaml linenums="1" title="docs/files/es-statefulset.yaml"
---8<--  "docs/files/es-statefulset.yaml"
+**docs/files/es-statefulset.yaml**
+
+```yaml
+kind: StatefulSet
+apiVersion: apps/v1
+metadata:
+  name: elastic
+  namespace: logging
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      k8s-app: elastic
+  template:
+    metadata:
+      name: elastic
+      creationTimestamp: null
+      labels:
+        k8s-app: elastic
+    spec:
+      volumes:
+        - name: es-certs
+          secret:
+            secretName: es-certs
+            defaultMode: 420
+      containers:
+        - name: elastic
+          image: docker.elastic.co/elasticsearch/elasticsearch:8.5.1
+          env:
+            - name: NODENAME
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.name
+            - name: SERVICENAME
+              value: es-cluster
+            - name: cluster.name
+              value: $(SERVICENAME)              
+            - name: node.name
+              value: $(NODENAME).$(SERVICENAME)
+            - name: discovery.seed_hosts
+              value: elastic-0.es-cluster,elastic-1.es-cluster,elastic-3.es-cluster
+            - name: cluster.initial_master_nodes
+              value: elastic-0.es-cluster,elastic-1.es-cluster,elastic-3.es-cluster
+            - name: ES_JAVA_OPTS
+              value: '-Xms2g -Xmx2g'
+            - name: xpack.security.enabled
+              value: 'true'
+            - name: xpack.security.http.ssl.enabled
+              value: 'true'
+            - name: xpack.security.http.ssl.key
+              value: certs/$(NODENAME).key
+            - name: xpack.security.http.ssl.certificate
+              value: certs/$(NODENAME).crt
+            - name: xpack.security.http.ssl.certificate_authorities
+              value: certs/ca.crt
+            - name: xpack.security.http.ssl.verification_mode
+              value: certificate
+            - name: xpack.security.transport.ssl.enabled
+              value: 'true'
+            - name: xpack.security.transport.ssl.key
+              value: certs/$(NODENAME).key
+            - name: xpack.security.transport.ssl.certificate
+              value: certs/$(NODENAME).crt
+            - name: xpack.security.transport.ssl.certificate_authorities
+              value: certs/ca.crt
+            - name: xpack.security.transport.ssl.verification_mode
+              value: certificate
+            - name: ELASTIC_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: elastic-password
+                  key: elastic
+          resources:
+            limits:
+              cpu: 1500m
+              memory: 3Gi
+            requests:
+              cpu: 250m
+              memory: 2Gi
+          volumeMounts:
+            - name: es-data
+              mountPath: /usr/share/elasticsearch/data
+              subPath: data
+            - name: es-certs
+              readOnly: true
+              mountPath: /usr/share/elasticsearch/config/certs
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            privileged: true
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 30
+      dnsPolicy: ClusterFirst
+      securityContext:
+        fsGroup: 1000
+      schedulerName: default-scheduler
+  volumeClaimTemplates:
+    - kind: PersistentVolumeClaim
+      apiVersion: v1
+      metadata:
+        name: es-data
+        creationTimestamp: null
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 1Gi
+        storageClassName: local-hostpath
+        volumeMode: Filesystem
+  serviceName: es-cluster
+  podManagementPolicy: OrderedReady
+  updateStrategy:
+    type: RollingUpdate
+  revisionHistoryLimit: 10
+  minReadySeconds: 10
 ```
 
 
@@ -257,21 +372,21 @@ This is really important for the next parameters:
               value: elastic-0.es-cluster,elastic-1.es-cluster,elastic-3.es-cluster
 ```
 
-!!! important
+> **Important**
+>
+> Now you can see that how important to decide the names of each component.
+> As I wrote above the DNS names in the `instances.yml` must mach these names.
+> `elastic-0.es-cluster` means the [POD_NAME].[HEADLESS_SERVICE:metadata.name]. In our case the pod name is always the name of the StatefulSet + sequence number (because of the StatefulSet). This way the `elastic-[n].es-cluster` always points to the actual IP address of the pods create by the StatefulSet.
 
-    Now you can see that how important to decide the names of each component. 
-    As I wrote above the DNS names in the `instances.yml` must mach these names.
-    `elastic-0.es-cluster` means the [POD_NAME].[HEADLESS_SERVICE:metadata.name]. In our case the pod name is always the name of the StatefulSet + sequence number (because of the StatefulSet). This way the `elastic-[n].es-cluster` always points to the actual IP address of the pods create by the StatefulSet. 
+> **Note**
+>
+> You can increase or decrease the number of Elasticsearch instances, but keep in mind to modify these values:
+>
+> * Certificate generation: Modify the `instances.yml`, and regenerate the certificates, but only `certs.zip` not the CA! Don't forget to update the Kubernetes secret.
+> * StatefulSet:
+>     * `spec.replicas`
+>     * Variables: `discovery.seed_hosts` & `cluster.initial_master_nodes` According to the `instances.yml` file.
 
-!!! note
-
-    You can increase or decrease the number of Elasticsearch instances, but keep in mind to modify these values:
-    
-    * Certificate generation: Modify the `instances.yml`, and regenerate the certificates, but only `certs.zip` not the CA! Don't forget to update the Kubernetes secret.
-    * StatefulSet: 
-        * `spec.replicas` 
-        * Variables: `discovery.seed_hosts` & `cluster.initial_master_nodes` According to the `instances.yml` file.
-    
 ---
 
 ```yaml
@@ -283,9 +398,9 @@ This is really important for the next parameters:
 
 Every node has its own certificate. That's why we need the `$(NODENAME)` variable. This way the `certs/$(NODENAME).crt` will be `certs/elastic-0.crt` for the first pod and `certs/elastic-1.crt` for the second one, etc.
 
-!!! note
-
-    You can create a single certificate which holds all of the DNS record for all nodes, but it is antipattern and not recommended for security reason.
+> **Note**
+>
+> You can create a single certificate which holds all of the DNS record for all nodes, but it is antipattern and not recommended for security reason.
 
 ---
 
@@ -309,7 +424,7 @@ This is the password for the built-in `elastic` superuser.
             - name: es-certs
               readOnly: true
               mountPath: /usr/share/elasticsearch/config/certs
-```              
+```
 
 Here we mount the previously created Kubernetes secret which contains all of the necessary certificates.
 
@@ -328,7 +443,9 @@ And run the following commands:
 curl -i -k  -XGET https://localhost:9200/_cat/nodes?v -u 'elastic:Admin1234'
 ```
 
-```plain title="ouptut"
+**ouptut**
+
+```plain
 HTTP/1.1 200 OK
 X-elastic-product: Elasticsearch
 content-type: text/plain; charset=UTF-8
@@ -343,7 +460,9 @@ ip          heap.percent ram.percent cpu load_1m load_5m load_15m node.role   ma
 curl -i -k  -XGET https://localhost:9200/_cat/allocation?v -u 'elastic:Admin1234'
 ```
 
-```plain title="output"
+**output**
+
+```plain
 HTTP/1.1 200 OK
 X-elastic-product: Elasticsearch
 content-type: text/plain; charset=UTF-8
@@ -354,9 +473,9 @@ shards disk.indices disk.used disk.avail disk.total disk.percent host        ip 
      4       39.8mb    65.8gb     50.2gb    116.1gb           56 10.26.6.107 10.26.6.107 elastic-0.es-cluster
 ```
 
-!!! hint
-
-    As you can see I have only two nodes at the moment. But everything looks fine.
+> **Hint**
+>
+> As you can see I have only two nodes at the moment. But everything looks fine.
 
 ## Deploy Kibana
 
@@ -364,15 +483,17 @@ shards disk.indices disk.used disk.avail disk.total disk.percent host        ip 
 
 First prepare the `kibana_system` built-in user password:
 
-!!! important
-
-    Run the following command inside one of your elastic pod!!!
+> **Important**
+>
+> Run the following command inside one of your elastic pod!!!
 
 ```bash
 curl -k -i -X POST -u "elastic:Admin1234" -H "Content-Type: application/json" https://localhost:9200/_security/user/kibana_system/_password -d "{\"password\":\"Admin123\"}" 
 ```
 
-```plain title="output"
+**output**
+
+```plain
 HTTP/1.1 200 OK
 X-elastic-product: Elasticsearch
 content-type: application/json
@@ -381,16 +502,14 @@ content-length: 2
 {}
 ```
 
-!!! warning
+> **Warning**
+>
+> Do not use the cli tools (/usr/share/elasticsearch/bin/elasticsearch-*) to update/reseet paswword. .
+> This will create a file inside the /usr/share/elasticsearch/config directory, and after the pod restart this file will be gone.
 
-    Do not use the cli tools (/usr/share/elasticsearch/bin/elasticsearch-*) to update/reseet paswword. .
-    This will create a file inside the /usr/share/elasticsearch/config directory, and after the pod restart this file will be gone.
-    
-
-!!! note
-
-    Please note that the password (`elastic:Admin1234`) comes from the `ELASTIC_PASSWORD` environment variable (pre-created secret).
-
+> **Note**
+>
+> Please note that the password (`elastic:Admin1234`) comes from the `ELASTIC_PASSWORD` environment variable (pre-created secret).
 
 Create a Kuernetes secret:
 
@@ -400,8 +519,67 @@ kubectl -n logging create secret generic kibanasystem --from-literal=kibana_syst
 
 ### Manifest
 
-```yaml linenums="1" title="docs/files/kibana-deployment.yaml"
---8<--  "docs/files/kibana-deployment.yaml"
+**docs/files/kibana-deployment.yaml**
+
+```yaml
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: kibana
+  namespace: logging
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      k8s-app: kibana
+  template:
+    metadata:
+      name: kibana
+      creationTimestamp: null
+      labels:
+        k8s-app: kibana
+    spec:
+      volumes:
+        - name: es-certs
+          secret:
+            secretName: es-certs
+            defaultMode: 420
+      containers:
+        - name: kibana
+          image: kibana:8.5.1
+          env:
+            - name: ELASTICSEARCH_HOSTS
+              value: https://es-cluster:9200
+            - name: ELASTICSEARCH_USERNAME
+              value: kibana_system
+            - name: ELASTICSEARCH_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: kibanasystem
+                  key: kibana_system
+            - name: SERVER_PUBLICBASEURL
+              value: https://kibana.vincze.work
+            - name: ELASTICSEARCH_SSL_CERTIFICATEAUTHORITIES
+              value: config/certs/ca.crt
+          resources: {}
+          volumeMounts:
+            - name: es-certs
+              readOnly: true
+              mountPath: /usr/share/kibana/config/certs
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            privileged: false
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 30
+      dnsPolicy: ClusterFirst
+      securityContext: {}
+      schedulerName: default-scheduler
+  strategy:
+    type: Recreate
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
 ```
 
 Noticeable parts:
@@ -414,7 +592,7 @@ Noticeable parts:
 
 ### Service
 
-```yaml linenums="1"
+```yaml
 kind: Service
 apiVersion: v1
 metadata:
@@ -437,7 +615,7 @@ spec:
 
 ### Ingress
 
-```yaml linenums="1"
+```yaml
 kind: Ingress
 apiVersion: networking.k8s.io/v1
 metadata:
@@ -502,10 +680,10 @@ Now you can use the `es-cluster.logging.svc.cluster.local` address.
 Accessing Elasticsearch from outside the Kubernetes cluster a bit more complicated and highly depends on your environment.
 I have never tried, but you may create an Ingress, since the port 9200 for API calls over HTTP. [https://discuss.elastic.co/t/what-are-ports-9200-and-9300-used-for/238578](https://discuss.elastic.co/t/what-are-ports-9200-and-9300-used-for/238578)
 
-!!! caution
+> **Caution**
+>
+> This way your Elasticsearch cluster may be exposed to the public Internet.
 
-    This way your Elasticsearch cluster may be exposed to the public Internet.
-    
 Another way can be using NodePort serivce, or MetalLB LoadBalancer serivce. 
 Example MetalLB service:
 
@@ -533,15 +711,14 @@ spec:
   internalTrafficPolicy: Cluster
 ```
 
-!!! info
+> **Info**
+>
+> MetalLB will create nodeport(s), as well.
 
-    MetalLB will create nodeport(s), as well.
-    
-!!! important
-
-    Remember the DNS config in `instances.yaml`! When you accessing your Elasticsearch cluster the DNS or IP address must mach the entries in the `instances.yaml`. So if you create a DNS entry with `es.example.com` domain, this must present in the DNS entries. Or if you accessing the ES cluster over MetalLB service, the ip address of the service must be added to the IP sections. 
-    Because of the Kubernetes service you don't know which pod will get the request that's why all node certificate should contain all possible domain name and/or IP address.
-    
+> **Important**
+>
+> Remember the DNS config in `instances.yaml`! When you accessing your Elasticsearch cluster the DNS or IP address must mach the entries in the `instances.yaml`. So if you create a DNS entry with `es.example.com` domain, this must present in the DNS entries. Or if you accessing the ES cluster over MetalLB service, the ip address of the service must be added to the IP sections.
+> Because of the Kubernetes service you don't know which pod will get the request that's why all node certificate should contain all possible domain name and/or IP address.
 
 ## Bonus - Single Node Deployment
 

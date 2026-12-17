@@ -1,10 +1,10 @@
 # Sonoff Relays With OpenHab And Tasmota Firmware
 
-!!! caution
-    **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
-
+> **Caution**
+>
+> **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
 
 ## TL;DR
 I'm using OpenHab to control some Lights and equipment in my house and garden. I used to develop my own circuits using ESPs, relays, power supplies etc., but some months ago I found the Sonoff products, which offer the same or more functions than my own devices.
@@ -77,8 +77,9 @@ The button on sonoffs are always connected to GPIO0, except when the board has m
 
 To be honest this is the easiest step.
 
-!!! danger
-	Do not connect AC power and the serial connection at the same time!
+> **Danger**
+>
+> Do not connect AC power and the serial connection at the same time!
 
 Connection Matrix:
 ```
@@ -106,10 +107,15 @@ Taking backup is always optional, but essential. If you skip this step, you lose
 You will need Esptool to achieve this step. If you don't know how to install it, please take a look at this page: [esptool](https://github.com/espressif/esptool)
 For Windows users maybe the "ESP8266Flasher" could be an option ([nodemcu-flasher](https://github.com/nodemcu/nodemcu-flasher)).
 
-```bash title="Command"
+**Command**
+
+```bash
 esptool.py --port /dev/ttyUSB0 read_flash 0x00000 0x100000 image1M.bin
 ```
-```text title="Output"
+
+**Output**
+
+```text
 esptool.py v2.3.1
 Connecting....
 Detecting chip type... ESP8266
@@ -130,10 +136,15 @@ Hard resetting via RTS pin...
 
 This step is also optional, but recommended.
 
-```bash title="Command"
+**Command**
+
+```bash
 esptool.py --port /dev/ttyUSB0 erase_flash
 ```
-```text title="Output"
+
+**Output**
+
+```text
 esptool.py v2.3.1
 Connecting....
 Detecting chip type... ESP8266
@@ -157,10 +168,15 @@ Before you use this link, please make sure that no newer version has been releas
 
 So, let's burn the firmware:
 
-```bash title="Command"
+**Command**
+
+```bash
 esptool.py --port /dev/ttyUSB0 write_flash -fs 1MB -fm dout 0x0 sonoff.bin
 ```
-```text title="Output"
+
+**Output**
+
+```text
 
 esptool.py v2.3.1
 Connecting....
@@ -884,11 +900,11 @@ For demonstration I used a NodeMCU DevKit v0.9, 1CH 5V relay and a DHT22 sensor.
 * **DHT22**
   * VCC --> 3V3
   * GND --> GND
-  * ==DATA== --> ==D2==
+  * **DATA** --> **D2**
 * **Relay**
   * VCC --> 5V
   * GND --> GND
-  * ==INPUT== --> ==D3==
+  * **INPUT** --> **D3**
 
 To be able to choose the appropriate GPIO pins we have to know what D2 and D3 means.
 ![](/content/images/2018/08/Screenshot-from-2018-08-01-19-55-27.png)
@@ -961,8 +977,9 @@ The following 3 lines were modified (GPIO04,05,12):
 * GPIO05 is connected to the relay "IN" pin.
 * Originally the Sonoff Basic modules use the GPIO12 to control the relay, but we don't, so set it to "0".
 
-!!! important
-	If you define a completely new template you have to add two additional item to two different array: `kNiceList`, `SupportedModules`.
+> **Important**
+>
+> If you define a completely new template you have to add two additional item to two different array: `kNiceList`, `SupportedModules`.
 
 ```diff
  enum SupportedModules {

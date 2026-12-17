@@ -1,8 +1,9 @@
-!!! caution
-    **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
-    
+> **Caution**
+>
+> **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
+
 # Install (compile) & Configure motion + AV tools
 
 ## 0. Update running system & Install necessary pacgakes
@@ -22,9 +23,10 @@ apt-get install libjpeg-dev libjpeg62-turbo-dev autoconf automake build-essentia
 
 ## 1. Install libav12
 
-!!! note
-    This step is **optional**, because at the 0. step we installed libav-tools package which contains avconv.  
-    But with compiling from source we get a newer version:
+> **Note**
+>
+> This step is **optional**, because at the 0. step we installed libav-tools package which contains avconv.
+> But with compiling from source we get a newer version:
 
 * Repository: avconv version 11.8-6:11.8-1~deb8u1+rpi1
 * Compiled: avconv version 12, Copyright (c) 2000-2016 the Libav developers
@@ -76,7 +78,7 @@ make install
 
 The binaries will be available in the directory specified with "--prefix" option when we run configure script. In our case: `/opt/libav12`
 
-==References:==  
+**References:**  
 
 * [https://wiki.libav.org](https://wiki.libav.org/)
 * [https://libav.org](https://libav.org/)
@@ -183,7 +185,7 @@ make install
 
 Your motion instance is now ready to use, and can be located in `/opt/motion-3.4.1-316`.
 
-## ==**Update - 2017.05.09**==
+## **Update - 2017.05.09**
 
 If you want to use fmpeg to encode/decode .webm files you need to install these extra packages:
 

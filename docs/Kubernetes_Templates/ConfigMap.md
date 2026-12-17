@@ -20,7 +20,7 @@ kubectl -n default create configmap app-props --from-env-file=/tmp/cm.txt
 
 How is it look like?
 
-```yaml linenums="1" hl_lines="3-6"
+```yaml
 apiVersion: v1
 data:
   EXT_URL: https://external.web.local
@@ -42,7 +42,7 @@ metadata:
 
 #### Patch File
 
-```yaml linenums="1"
+```yaml
 cat <<EOF>/tmp/patch.yaml
 spec:
   template:
@@ -67,7 +67,7 @@ You can use only the specific key, value pair.
 
 #### Patch File
 
-```yaml linenums="1"
+```yaml
 cat <<EOF>/tmp/patch.yaml
 spec:
   template:
@@ -111,7 +111,7 @@ kubectl -n default create configmap apache-custom \
 
 #### Patch File
 
-```yaml linenums="1" hl_lines="10-13 18-23"
+```yaml
 cat <<EOF>/tmp/patch.yaml
 spec:
   template:
@@ -150,16 +150,16 @@ kubectl -n default create deployment httpd-test --image=httpd:latest --replicas=
 kubectl -n default patch deployment httpd-test --patch-file /tmp/patch.yaml
 ```
 
-!!! caution
-    A container using a ConfigMap as a subPath volume will not receive ConfigMap updates.
-
+> **Caution**
+>
+> A container using a ConfigMap as a subPath volume will not receive ConfigMap updates.
 
 ## Mount Confgimap Into Directory
 
 
 ### Patch File
 
-```yaml linenums="1" hl_lines="8 13 14"
+```yaml
 cat <<EOF>/tmp/patch.yaml
 spec:
   template:
@@ -183,6 +183,6 @@ EOF
 kubectl -n default patch deployment httpd-test --patch-file /tmp/patch.yaml
 ```
 
-!!! warning
-    This will replace everything inside the original `/sampe-config` directory.
-    
+> **Warning**
+>
+> This will replace everything inside the original `/sampe-config` directory.

@@ -1,7 +1,7 @@
 # Services
 
 ## Nginx Ingress - MetalLB
-```yaml linenums="1"
+```yaml
 apiVersion: v1
 kind: Service
 metadata:
@@ -24,7 +24,7 @@ spec:
   type: LoadBalancer
 ```
 ### Bonus - MetalLB config
-```yaml linenums="1"
+```yaml
 apiVersion: v1
 kind: ConfigMap
 metadata:

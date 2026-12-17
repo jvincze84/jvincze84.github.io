@@ -23,7 +23,9 @@ This container aims to download the git repository to the ephemeral storage. If 
 
 #### Dockerfile
 
-```dockerfile title="quay.io/jvincze84/mkdocs-init:v0.7"
+**quay.io/jvincze84/mkdocs-init:v0.7**
+
+```dockerfile
 FROM alpine:latest
 RUN apk add \
 bash \
@@ -36,7 +38,9 @@ As you can see It's a really simple Dockerfile based on the latest alpine image.
 
 #### Shell Scirpt
 
-```bash title="run.sh" linenums="1"
+**run.sh**
+
+```bash
 #!/bin/bash
 GIT_URL="${GIT_URL:-gogs.vincze.work}"
 GIT_REPO="${GIT_REPO:-jvincze/priv-knowledge-mkdocs}"
@@ -76,13 +80,13 @@ ls -la $STORAGE
 echo "Container Done"
 ```
 
-!!! warning
+> **Warning**
+>
+> You should not modify the `$STORAGE` environment  variable unless you change the Deployment as well.
 
-    You should not modify the `$STORAGE` environment  variable unless you change the Deployment as well. 
-
-!!! important
-
-    When you create the `run.sh` file, don't forget to add the executable bit. (`chmod +x run.sh`)
+> **Important**
+>
+> When you create the `run.sh` file, don't forget to add the executable bit. (`chmod +x run.sh`)
 
 ### Mkdocs Builder
 
@@ -90,7 +94,9 @@ This container will build the site for the nginx web server.
 
 #### Dockerfile
 
-```dockerfile linenums="1" title="quay.io/jvincze84/mkdocs-build:2.14"
+**quay.io/jvincze84/mkdocs-build:2.14**
+
+```dockerfile
 FROM python:3-alpine3.14
 
 
@@ -126,10 +132,9 @@ LABEL mkdocs.image="3-alpine3.14"
 ```
 
 
-!!! warning
-
-    The `USER` argument must match with the `USER_UID` in the previous step. (Git Downloader / Shell Scirpt)
-
+> **Warning**
+>
+> The `USER` argument must match with the `USER_UID` in the previous step. (Git Downloader / Shell Scirpt)
 
 You can add extra extension(s) by modifying  the `pip install` section, any other parts of the Dockerfile should not be modified.
 
@@ -138,7 +143,7 @@ You can add extra extension(s) by modifying  the `pip install` section, any othe
 
 Let's see the Depolyment yaml file.
 
-```yaml linenums="1"
+```yaml
 kind: Deployment
 apiVersion: apps/v1
 metadata:
@@ -237,11 +242,11 @@ You can create the secret with the following command:
 kubectl -n mkdocs create secret generic gitpass --from-literal=gitpass=1234
 ```
 
-!!! info
+> **Info**
+>
+> * The Deployment uses ephemeral storage (`emptyDir: {}`) so every time you deploy a new version or rollout the deployment the entire webpage is regenerated and the previous version won't be kept
+> * `volumeMounts`, `mountPath` and `subPath` should not be modified, unless you know what, how and why you do that.
 
-    * The Deployment uses ephemeral storage (`emptyDir: {}`) so every time you deploy a new version or rollout the deployment the entire webpage is regenerated and the previous version won't be kept
-    * `volumeMounts`, `mountPath` and `subPath` should not be modified, unless you know what, how and why you do that.
-
-!!! tip
-
-    After you have done with the modification on your docs and pushed back to git, you can rollout the deployment with this command: `kubectl rollout restart -n mkdocs deployment read-the-docs`. Or simply delete the pod. :)
+> **Tip**
+>
+> After you have done with the modification on your docs and pushed back to git, you can rollout the deployment with this command: `kubectl rollout restart -n mkdocs deployment read-the-docs`. Or simply delete the pod. :)

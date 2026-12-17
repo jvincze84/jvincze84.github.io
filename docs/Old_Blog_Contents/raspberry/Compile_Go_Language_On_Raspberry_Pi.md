@@ -1,7 +1,8 @@
-!!! caution
-    **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
+> **Caution**
+>
+> **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
 
 # Compile GO language on Raspberry PI
 There are many ways to install GO language, eg. you can compile from source or use the pre-compiled binaries.
@@ -38,13 +39,13 @@ gcp:x:1002:1002::/opt/google-cloud-print:/bin/bash
 * Clone the repository from GIT:  
 `git clone https://github.com/golang/go`
 * Rename and copy â€œgoâ€ directory for different versions:  
-```command-line 
+```command-line
 mv go go1.4.3
 cp -r go1.4.3 go1.5.2
 cp -r go1.4.3 go1.6.3
 ```
 * Checkout the versions  
-```command-line 
+```command-line
 cd go1.4.3/
 git checkout go1.4.3
 cd ..
@@ -76,13 +77,15 @@ export PATH="$PATH:$GOROOT/bin"
 cd /opt/google-cloud-print/git/go1.6.3/src
 ./all.bash
 ```
-!!! note
-    You can run into "not enough" memory issue while package is being tested, but despite the errors `go` will work properly.
+
+> **Note**
+>
+> You can run into "not enough" memory issue while package is being tested, but despite the errors `go` will work properly.
 
 If everything was fine you use different versions of GO, by exporting system environments.
 I created 3 files to manage different versions:
 
-**==setGoEnv1.4.3.sh==**
+**setGoEnv1.4.3.sh**
 ```bash
 #!/bin/bash
 export GOROOT="/opt/google-cloud-print/git/go1.4.3"
@@ -90,7 +93,7 @@ export GOROOT_BOOTSTRAP="$GOROOT"
 export GOPATH="$GOROOT/src"
 export PATH="$PATH:$GOROOT/bin"
 ```
-**==setGoEnv1.5.2.sh==**
+**setGoEnv1.5.2.sh**
 ```bash
 #!/bin/bash
 export GOROOT="/opt/google-cloud-print/git/go1.5.2"
@@ -99,7 +102,7 @@ export GOPATH="$GOROOT/src"
 export PATH="$PATH:$GOROOT/bin"
 ```
 
-**==setGoEnv1.6.3.sh==**
+**setGoEnv1.6.3.sh**
 ```bash
 #!/bin/bash
 export GOROOT="/opt/google-cloud-print/git/go1.6.3"
@@ -135,22 +138,24 @@ gcp@raspberrypi:~/git$ go version
 go version go1.4.3 linux/arm
 ```
 
-!!! note
-    Please keep in mind that you have to log out from the current shell after using one of the installed go, because the scripts Iâ€™m using to set the environment which will concatenate the PATH after each run. For example you set the sysenv to use 1.4.3, the script will add `/opt/google-cloud-print/git/go1.4.3/bin/` directory to the PATH env.
-    Or you have to remove the current go path from system `PATH` before sourceing another environment.
+> **Note**
+>
+> Please keep in mind that you have to log out from the current shell after using one of the installed go, because the scripts Iâ€™m using to set the environment which will concatenate the PATH after each run. For example you set the sysenv to use 1.4.3, the script will add `/opt/google-cloud-print/git/go1.4.3/bin/` directory to the PATH env.
+> Or you have to remove the current go path from system `PATH` before sourceing another environment.
 
 ## 3. Install from downloaded source
 
 You can download source code form the offical web page:
 [https://golang.org/dl/](https://golang.org/dl/)
 
-!!! note
-    As you can see there are precompiled binary file for ARM CPUs. But only for ARMv6! Be sure which type of CPU you are using before downloading GO. (Raspberry 2 has ARMv7 CPU!)
-    The install steps are the same as in case of using GIT.
-    Just for fun I will show you how easy to use these official source codes.
+> **Note**
+>
+> As you can see there are precompiled binary file for ARM CPUs. But only for ARMv6! Be sure which type of CPU you are using before downloading GO. (Raspberry 2 has ARMv7 CPU!)
+> The install steps are the same as in case of using GIT.
+> Just for fun I will show you how easy to use these official source codes.
 
 * Download the source code of version 1.4.3.
-![Download](/assets/img/2016-08-12_161725.jpg){ loading=lazy }
+![Download](/assets/img/2016-08-12_161725.jpg)
 ```
 gcp@raspberrypi:~/sources$ wget https://storage.googleapis.com/golang/go1.4.3.src.tar.gz
 --2016-08-12 16:19:08--  https://storage.googleapis.com/golang/go1.4.3.src.tar.gz

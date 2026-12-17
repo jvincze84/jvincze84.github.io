@@ -1,12 +1,12 @@
 # Move root file system to USB storage (RPI2 & RPI3)
 
-!!! caution
-    **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
+> **Caution**
+>
+> **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
 
-
-==**UPDATE: 2018-11-06**==
+**UPDATE: 2018-11-06**
 
 Maybe this post has lost its purpose because nowadays all modern distros support moving root file system to external device, for examples:
 
@@ -99,7 +99,7 @@ We can check all of them by using fdisk/parted/gdisk/gparted utility.
 ####3. Prepare HDDs
 #####3.1. Remove all partition entries from the disk
 **Example:** `wipefs --all /dev/sdb`  
-==IMPORTANT:== This will destroy all data on your entire disk!
+**IMPORTANT:** This will destroy all data on your entire disk!
 
 #####3.2. Create Partition
 
@@ -170,7 +170,7 @@ I think running OS from an external HDD (or SSD) is highly recommended. As this 
 
 
 
-==**References:**==
+**References:**
 
 * [http://unix.stackexchange.com/questions/38164/create-partition-aligned-using-parted](http://unix.stackexchange.com/questions/38164/create-partition-aligned-using-parted)
 * [https://www.pantz.org/software/parted/parted_and_disk_alignment.html](https://www.pantz.org/software/parted/parted_and_disk_alignment.html)

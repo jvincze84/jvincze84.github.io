@@ -1,10 +1,10 @@
 # Nokia 6120c (BB5) Forgotten Security Code
 
-!!! caution
-    **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
-    
+> **Caution**
+>
+> **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
 
 Maybe this post is a bit outdated, but still can be useful whose wants to bring back an old Nokia phone to life.
 My story is very simple and usual. I've forgotten my security code of an old Nokia 6120c. The key problem was that I locked my phone, and could not turn it on. It always asked for the security code, and after 5 tries locked for 5 minutes, thus brute force would have been a bit time-consuming. Oh! Why I wanted to use such an old phone? I had to carry my iPhone to the service and was thinking about going back in time and using one of my really old phone during I'm waiting to get my iPhone back, so I chose my old Nokia 6120c. 
@@ -20,7 +20,7 @@ I had started googling and found some article about how to unlock BB5 phones. Un
 
 ---
 
-==**REFERENCE Link:**==
+**REFERENCE Link:**
 
 [http://forum.gsmhosting.com/vbb/f299/get-your-phone-lock-code-security-code-without-reset-format-nokia-bb5-phones-teste-667948/](http://forum.gsmhosting.com/vbb/f299/get-your-phone-lock-code-security-code-without-reset-format-nokia-bb5-phones-teste-667948/)
 

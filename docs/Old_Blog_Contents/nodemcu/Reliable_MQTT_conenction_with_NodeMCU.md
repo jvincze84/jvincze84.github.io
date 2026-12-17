@@ -1,9 +1,9 @@
-!!! caution
-    **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
+> **Caution**
+>
+> **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
 
-    
 # Reliable MQTT conenction with NodeMCU
 
 ## TL;DR
@@ -174,7 +174,7 @@ m:on("offline", function(con)
 end) 
 ```
 
-**==NOTE==**  
+**NOTE**  
 Always start the connection procedure by starting the timer, not by calling conenctReconnect() function. (`tmr.start(config.mqttCheckTimerId)`)!!! 
 Why? Because if you are connected to Wi-fi network and call connectReconnect() function, but MQTT broker is unavailable the timer never will be started, because `mqtt.client:connect()` will fail and neither the true nor the false function will be called (because of previously mentioned bug).
 
@@ -185,11 +185,11 @@ Maybe when the mentioned bugs will be fixed in the future, it will be enough to 
 
 You can download my full example from this [link](https://drive.google.com/drive/folders/0B4xTxuaiVCZyZm0yMEpJMWNGclk?usp=sharing).
 
-**==References:==**
+**References:**
 
 * https://docs.coronalabs.com/api/library/index.html
 * https://nodemcu.readthedocs.io/en/master/
 * https://www.lua.org/pil/8.5.html
 
-==**UPDATE:**== [Reliable MQTT connection with NodeMCU (part 2)](http://blog.vinczejanos.info/2016/12/21/reliable-mqtt-connection-with-nodemcu-part-2/)
+**UPDATE:** [Reliable MQTT connection with NodeMCU (part 2)](http://blog.vinczejanos.info/2016/12/21/reliable-mqtt-connection-with-nodemcu-part-2/)
 

@@ -2,7 +2,7 @@
 
 ## Debian With Infinite Loop
 
-```yaml linenums="1"
+```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -42,7 +42,7 @@ spec:
 
 ## Minio Deployment With hostPath
 
-```yaml linenums="1"
+```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -97,7 +97,7 @@ kubectl -n minio create secret generic minio-admin-user --from-literal=adminpass
 
 ### Bobus - Service & Ingress (For Web Access)
 
-```yaml linenums="1"
+```yaml
 apiVersion: v1
 kind: Service
 metadata:
@@ -113,7 +113,7 @@ spec:
   type: ClusterIP
 ```
 
-```yaml linenums="1"
+```yaml
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -135,7 +135,7 @@ spec:
 
 ### Bonus - MetalLB Service
 
-```yaml linenums="1"
+```yaml
 apiVersion: v1
 kind: Service
 metadata:

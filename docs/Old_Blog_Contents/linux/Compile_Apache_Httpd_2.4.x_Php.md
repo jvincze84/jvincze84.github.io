@@ -1,13 +1,11 @@
 # Compile Apache HTTPD 2.4.X & PHP
 
-!!! caution
-    This page hasn't recently updated. Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
+> **Caution**
+>
+> This page hasn't recently updated. Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
 
-
-
- 
 ## What Is Needed / Requirements
 
 Compiling apache from source is very easy you have to follow some steps. In case of almost all linux distributions Apache http server can be installed via its package manager.

@@ -1,9 +1,10 @@
 # Mount SD card image (partitioned image) w/o kpartx
 
-!!! caution
-    This page hasn't recently updated. Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
+> **Caution**
+>
+> This page hasn't recently updated. Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
 
 If you are working with SD card image I pretty sure that you were in the situation when you had to mount the image before write it to the SD card. 
 Particular example when you want to modify `cmdline.txt` in a Raspberry PI image (because you want to use different partition for booting).
@@ -98,8 +99,9 @@ losetup -f -o 4194304 --sizelimit 66060288 2016-05-27-raspbian-jessie-lite.img
 losetup -f -o 70254592 --sizelimit 1317011456 2016-05-27-raspbian-jessie-lite.img 
 ```
 
-!!! warning
-    Please double check the offset and sizelimit parameters!
+> **Warning**
+>
+> Please double check the offset and sizelimit parameters!
 
 Check with `losetup` and `blkid` commands:
 **losetup:**

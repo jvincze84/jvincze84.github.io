@@ -1,16 +1,19 @@
 # Install OpenALPR on Raspberry PI 3
 
-!!! caution
-    This page hasn't recently updated. Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
+> **Caution**
+>
+> This page hasn't recently updated. Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
 
-!!! warning
-    It seems there  are some problems with using the latest Tesseract code base.
-    For mor details please see the comments!
+> **Warning**
+>
+> It seems there  are some problems with using the latest Tesseract code base.
+> For mor details please see the comments!
 
-!!! info
-    I wrote a now post about this topic. "Install OpenALPR on Raspberry PI 3 (Part 2)"
+> **Info**
+>
+> I wrote a now post about this topic. "Install OpenALPR on Raspberry PI 3 (Part 2)"
 
 Before you start installing OpenALPR I suggest you to go through this and the mentioned post first. They may contain a lot of useful information. 
 
@@ -36,9 +39,10 @@ OK. Lets Begin. :)
 
 Before you start installing alpr and its dependencies update your Raspbian. I use a vanilla image so it is must to update.
 
-!!! comment
-    I will do evry step with root access. (Without root access you are lost, or at least the install process will be much harder.)  
-    This Raspberry is only for this project thus I don't have to care about loosing anything, or installing packages which overrides other projects. 
+> **Comment**
+>
+> I will do evry step with root access. (Without root access you are lost, or at least the install process will be much harder.)
+> This Raspberry is only for this project thus I don't have to care about loosing anything, or installing packages which overrides other projects.
 
 Run the following commands:
 ```bash

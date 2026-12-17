@@ -1,8 +1,9 @@
-!!! caution
-    **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
-    
+> **Caution**
+>
+> **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
+
 # How To Install NodeRED on Raspberry PI
 
 **What is NodeRed?**
@@ -66,7 +67,7 @@ drwxr-xr-x 2 nodered nodered 4096 Nov 25 07:12 bin
 drwxr-xr-x 3 nodered nodered 4096 Nov 25 07:12 include
 drwxr-xr-x 3 nodered nodered 4096 Nov 25 07:12 lib
 drwxr-xr-x 5 nodered nodered 4096 Nov 25 07:12 share
-``` 
+```
 
 ## 3. Install NodeRED
 Now we are over the hump, there are a few commands left.
@@ -122,7 +123,7 @@ npm WARN .node-red No license field.
 
 
 
-==**REFERENCES:==**
+****REFERENCES:****
 
 [^1]: https://github.com/nodejs/node/blob/master/BUILDING.md
 [^2]: http://flows.nodered.org/

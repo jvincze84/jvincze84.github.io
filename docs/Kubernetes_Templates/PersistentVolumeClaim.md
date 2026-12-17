@@ -8,7 +8,7 @@ kubectl get sc
 
 ## Example Claim
 
-```yaml linenums="1"
+```yaml
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -28,10 +28,11 @@ spec:
 
 ## Create And Attach PVC (Shell Script)
 
-!!! caution
-    Highlighted Lines must be changed!
+> **Caution**
+>
+> Highlighted Lines must be changed!
 
-```bash linenums="1" hl_lines="27"
+```bash
 #!/bin/bash
 
 PVC=$( mktemp /tmp/pvc-XXXXXX.yaml)
@@ -87,7 +88,7 @@ kubectl -n $NS patch deployment $DEPLOY --patch-file $PATCH
 
 ## Example Attach
 
-```yaml linenums="1"
+```yaml
     spec:
       volumes:
         - name: ohab-data
@@ -95,7 +96,7 @@ kubectl -n $NS patch deployment $DEPLOY --patch-file $PATCH
             claimName: ohab-data
 ```
 
-```yaml linenums="1"
+```yaml
     spec:
       containers:
         - name: openhab3

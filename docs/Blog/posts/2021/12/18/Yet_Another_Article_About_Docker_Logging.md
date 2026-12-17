@@ -83,10 +83,10 @@ Configuration example:
 **Some important settings and its explanation:**
 
 
-`suppress_type_name`
+**`suppress_type_name`**
 
-: In Elasticsearch 7.x, Elasticsearch cluster complains the following types removal warnings  
-``` json
+In Elasticsearch 7.x, Elasticsearch cluster complains the following types removal warnings  
+```json
   {
   "type": "deprecation",
   "timestamp": "2020-07-03T08:02:20,830Z",
@@ -100,29 +100,29 @@ Configuration example:
 }
 ```
 
-`host "10.8.0.30"`
+**`host "10.8.0.30"`**
 
-: Elasticsearch hostname or IP address. This VPS server is connecting to Elasticsearch over Wireguard VPN.
+Elasticsearch hostname or IP address. This VPS server is connecting to Elasticsearch over Wireguard VPN.
 
-`port 32367`
+**`port 32367`**
 
-: My Elasticsearch is running on my Kubernetes cluster, and I'm using NodePort to access it. 
+My Elasticsearch is running on my Kubernetes cluster, and I'm using NodePort to access it. 
 
-`logstash_format`
+**`logstash_format`**
 
-: This is meant to make writing data into Elasticsearch indices compatible to what Logstash calls them. By doing this, one could take advantage of Kibana. See `logstash_prefix` and `logstash_dateformat` to customize this index name pattern. The index name will be `#{logstash_prefix}-#{formatted_date}`
+This is meant to make writing data into Elasticsearch indices compatible to what Logstash calls them. By doing this, one could take advantage of Kibana. See `logstash_prefix` and `logstash_dateformat` to customize this index name pattern. The index name will be `#{logstash_prefix}-#{formatted_date}`
 
-`reload_connections false`
+**`reload_connections false`**
 
-: You can tune how the elasticsearch-transport host reloading feature works. By default it will reload the host list from the server every 10,000th request to spread the load. This can be an issue if your Elasticsearch cluster is behind a Reverse Proxy, as Fluentd process may not have direct network access to the Elasticsearch nodes.
+You can tune how the elasticsearch-transport host reloading feature works. By default it will reload the host list from the server every 10,000th request to spread the load. This can be an issue if your Elasticsearch cluster is behind a Reverse Proxy, as Fluentd process may not have direct network access to the Elasticsearch nodes.
 
-`reconnect_on_error`
+**`reconnect_on_error`**
 
-: Indicates that the plugin should reset connection on any error (reconnect on next send). By default it will reconnect only on "host unreachable exceptions". We recommended to set this true in the presence of elasticsearch shield.
+Indicates that the plugin should reset connection on any error (reconnect on next send). By default it will reconnect only on "host unreachable exceptions". We recommended to set this true in the presence of elasticsearch shield.
 
-`reload_on_failure`
+**`reload_on_failure`**
 
-: Indicates that the elasticsearch-transport will try to reload the nodes addresses if there is a failure while making the request, this can be useful to quickly remove a dead node from the list of addresses.
+Indicates that the elasticsearch-transport will try to reload the nodes addresses if there is a failure while making the request, this can be useful to quickly remove a dead node from the list of addresses.
 
 The `reload_connections`, `reconnect_on_error`, `reload_on_failure` setting are needed because may Elasticsearch cluster has only one node and Fluentd connects to it over VPN and `NodePort`. 
 
@@ -160,7 +160,7 @@ Parser documentation: [https://docs.fluentd.org/parser/syslog](https://docs.flue
 * Adds hostname field to the json message. (`Line 12`)
 
 Example:
-```json hl_lines="12 13" linenums="1"
+```json
 {
   "_index": "vps10-2021.12.18",
   "_type": "_doc",
@@ -207,7 +207,7 @@ This is similar to the previous syslog filter.
 
 ## Docker Daemon Config
 
-```json  hl_lines="4 5 6" linenums="1"
+```json
 {
   "log-driver": "fluentd",
   "log-opts": {
@@ -220,21 +220,21 @@ This is similar to the previous syslog filter.
 
 **Line 4**
 
-: Send logs to fluentd. Related fluentd config: [input-for-docker-daemon](#input-for-docker-daemon)
+Send logs to fluentd. Related fluentd config: [input-for-docker-daemon](#input-for-docker-daemon)
 
 **Line 5**
 
-: Docker connects to Fluentd in the background. Messages are buffered until the connection is established.  
-  Doc: [https://docs.docker.com/config/containers/logging/fluentd/#fluentd-async](https://docs.docker.com/config/containers/logging/fluentd/#fluentd-async)
+Docker connects to Fluentd in the background. Messages are buffered until the connection is established.  
+Doc: [https://docs.docker.com/config/containers/logging/fluentd/#fluentd-async](https://docs.docker.com/config/containers/logging/fluentd/#fluentd-async)
 
 **Line 6**
 
-: Related Fluentd config: [docker-filter](#docker-filter)  
+Related Fluentd config: [docker-filter](#docker-filter)  
 
 
 **Example JSON:**
 
-```json  hl_lines="12" linenums="1"
+```json
 {
   "_index": "vps10-2021.12.18",
   "_type": "_doc",
@@ -265,8 +265,9 @@ This is similar to the previous syslog filter.
 }
 ```
 
-!!! warning
-    It's not enough to restart the docker daemon to take affects logging settings on containers. Every container have to be recreated. (not just restarted)
+> **Warning**
+>
+> It's not enough to restart the docker daemon to take affects logging settings on containers. Every container have to be recreated. (not just restarted)
 
 ## Benefits Of Using Proper Tags
 
@@ -313,7 +314,7 @@ LogFormat "%V:%p %h %l %u %t \"%r\" %>s %O \"%{Referer}i\" \"%{User-Agent}i\"" v
 ```
 
 Example JSON log message:
-```json  hl_lines="12-21" linenums="1"
+```json
 {
   "_index": "nuc-2021.12.18",
   "_type": "_doc",
@@ -356,8 +357,65 @@ Example JSON log message:
 ## Complete Fluentd Config
 
 
-```json title='<a href="https://raw.githubusercontent.com/jvincze84/jvincze84.github.io/master/docs/files/td-agen-20211218.conf" target="_blank">Click Here For Raw Source</a>' linenums="1"
---8<-- "docs/files/td-agen-20211218.conf"
+**[Click Here For Raw Source](https://raw.githubusercontent.com/jvincze84/jvincze84.github.io/master/docs/files/td-agen-20211218.conf)**
+
+```json
+<source>
+  @type forward
+  port 24224
+  #tag dockerdaemon.*
+  bind 0.0.0.0
+</source>
+
+<filter dockerdaemon.**>
+  @type record_transformer
+  <record>
+    tag ${tag}
+  </record>
+</filter>
+
+
+<filter dockerdaemon.caddy>
+  @type parser
+  format json
+  reserve_data true
+  key_name  log
+</filter>
+
+
+<filter syslog.**>
+  @type record_transformer
+  <record>
+    hostname "#{Socket.gethostname}"
+    tag ${tag}
+  </record>
+</filter>
+
+
+<match {caddy.access,syslog.**,dockerdaemon.**}>
+  @type elasticsearch
+  suppress_type_name true
+  host "10.8.0.30"
+  scheme http
+  path ""
+  port 32367
+  include_tag_key true
+  reload_connections false
+  reconnect_on_error true
+  reload_on_failure false
+  logstash_format true
+  logstash_prefix "vps9"
+  <buffer>
+    @type file
+    path /var/log/td-agent/buffer
+    flush_thread_count 8
+    flush_interval 5s
+    chunk_limit_size 2M
+    queue_limit_length 32
+    retry_max_interval 30
+    retry_forever true
+  </buffer>
+</match>
 ```
 
 

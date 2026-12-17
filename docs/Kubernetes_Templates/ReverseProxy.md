@@ -32,9 +32,9 @@ Another important thing, that the entire Kubernetes cluster is behind Wireguard 
 
 I have a separate HomeAssistant server, and I want to access it through my static ip addresses. I think it is better than user some kind of DynDns service, and it is even impossible when you are behind CGNAT. All of my PCs (servers) connected to the same Wireguard VPN. So I want to access the HomeAssistant server through the nginx ingress. 
 
-!!! note
-
-    I know that there are several other ways to access services running  behind NAT or CGNAT. The simpiest is to install Wireguard to all the device from which I want to access the home assistnat server, but I think this is an interesting way to achieve my goal.
+> **Note**
+>
+> I know that there are several other ways to access services running  behind NAT or CGNAT. The simpiest is to install Wireguard to all the device from which I want to access the home assistnat server, but I think this is an interesting way to achieve my goal.
 
 Ok let's see the solution.
 
@@ -87,9 +87,9 @@ The following fileds **must** mach:
 
 The HomeAssistant service is running on `10.8.0.1:8123`.
 
-??? note
-
-    This approch can also be useful if you want to access external service from inside the Kubernetes cluster. For example you have external Elasticsearch cluster with multiple ip addresses and you want to access it from a POD. You can simply define multiple ip address in the service `subnet.addresses` section.
+> **Note**
+>
+> This approch can also be useful if you want to access external service from inside the Kubernetes cluster. For example you have external Elasticsearch cluster with multiple ip addresses and you want to access it from a POD. You can simply define multiple ip address in the service `subnet.addresses` section.
 
 ## Ingress
 

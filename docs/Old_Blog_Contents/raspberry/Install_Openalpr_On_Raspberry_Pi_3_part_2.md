@@ -1,8 +1,9 @@
-!!! caution
-    **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
-    
+> **Caution**
+>
+> **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
+
 # Install OpenALPR on Raspberry PI 3 (Part 2)
 
 I'm writing this post because it was reported that there are some issues with installing OpenALPR and its dependencies. 
@@ -37,7 +38,7 @@ If you follow my old post you will install the latest packages which is not too 
 
 ![](/assets/images/2017/05/2017-04-19_150043.jpg)
 
-==First Note:==
+**First Note:**
 
 OpenALPR does NOT need the newest Tesseract! 
 Tesseract needs Leptonica, and it can be download from [here](http://www.leptonica.com/download.html).
@@ -58,7 +59,7 @@ The Latest OpenCV version:
 
 ![](/assets/images/2017/05/2017-05-01_204940.jpg)
 
-==Second Note:== We DO NOT need this version. 
+**Second Note:** We DO NOT need this version. 
 
 If you get this error:
 ```bash
@@ -88,7 +89,7 @@ Error in pixaGenerateFont: pixs not all defined
 Error in bmfCreate: font pixa not made
 ```
 
-==**Third Note:**==
+**Third Note:**
 
 I suggest to everyone to try installing only the requires version of dependencies, not always the latest one.
 
@@ -105,7 +106,7 @@ apt-get install autoconf automake libtool libleptonica-dev libicu-dev libpango1.
 ```
 This part comes from my old post: [Install OpenALPR on Raspberry PI 3](https://blog.vinczejanos.info/2016/08/31/install-openalpr-on-raspberry-pi-3/)
 
-* ==**Install Leptonica**==
+* **Install Leptonica**
 
 ```bash
 cd /usr/src
@@ -126,7 +127,7 @@ make
 make install
 ```
 
-* ==**Install Tesseract**==
+* **Install Tesseract**
 
 You also may need to install these packages:
 ```bash
@@ -176,7 +177,7 @@ tesseract 3.04.01
   libjpeg 6b : libpng 1.2.50 : libtiff 4.0.3 : zlib 1.2.8
 ```
 
-* ==**Install OpenCV**==
+* **Install OpenCV**
 
 **Download and extract:**
 ```bash
@@ -195,7 +196,7 @@ make
 make install
 ```
 
-* ==**Install OpenALPR**==
+* **Install OpenALPR**
 
 **Download**
 ```bash

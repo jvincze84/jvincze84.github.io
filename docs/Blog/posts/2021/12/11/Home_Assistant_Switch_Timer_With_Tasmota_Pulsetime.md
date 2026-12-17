@@ -11,15 +11,16 @@ I have several switches in my house and garden which can be controlled from Home
 All of my devices are flahed with [Tasmota](https://tasmota.github.io/docs/) firmware. Tasmota has a built in command to turn off the relay after certain period of time called "Pulsetime":
 
 
-!!! quote
-    PulseTime<x>  Display the amount of PulseTime remaining on the corresponding Relay<x>  
-  
-    <value> Set the duration to keep Relay<x> ON when Power<x> ON command is issued. After this amount of time, the power will be turned OFF.  
-    0 / OFF = disable use of PulseTime for Relay<x>  
-    1..111 = set PulseTime for Relay<x> in 0.1 second increments  
-    112..64900 = set PulseTime for Relay<x>, offset by 100, in 1 second increments. Add 100 to desired interval in seconds, e.g., PulseTime 113 = 13 seconds and PulseTime 460 = 6   minutes (i.e., 360 seconds)    
-    Note if you have more than 8 relays:  
-    Defined PulseTime for relays <1-8> will also be active for correspondent Relay <9-16>.
+> **Quote**
+>
+> PulseTime<x>  Display the amount of PulseTime remaining on the corresponding Relay<x>
+>
+> <value> Set the duration to keep Relay<x> ON when Power<x> ON command is issued. After this amount of time, the power will be turned OFF.
+> 0 / OFF = disable use of PulseTime for Relay<x>
+> 1..111 = set PulseTime for Relay<x> in 0.1 second increments
+> 112..64900 = set PulseTime for Relay<x>, offset by 100, in 1 second increments. Add 100 to desired interval in seconds, e.g., PulseTime 113 = 13 seconds and PulseTime 460 = 6   minutes (i.e., 360 seconds)
+> Note if you have more than 8 relays:
+> Defined PulseTime for relays <1-8> will also be active for correspondent Relay <9-16>.
 
 <!-- more -->
 
@@ -31,10 +32,9 @@ Before we begin I show you how it works, and you can decide to read more or leav
 
 Here is a picture of my controlling Dashboard:
 
-<figure markdown> 
-  ![Dummy image](/assets/images/1639139607.jpg)
-  <figcaption>Fig 1</figcaption>
-</figure>
+![Dummy image](/assets/images/1639139607.jpg)
+
+*Fig 1*
 
 I will refer to this picture a lot later in this post as `Fig 1`.
 
@@ -62,8 +62,9 @@ The first and really important thing is to see how I use the mqtt device topic.
 
 This is my schema: `sonoff/[DEVICE MAC ADDRESS]/[%prefix%]`
 
-!!! info
-    I use the MAC address without colons. Example: `AABBCCDDEE` or `1E2F3D4C5A`
+> **Info**
+>
+> I use the MAC address without colons. Example: `AABBCCDDEE` or `1E2F3D4C5A`
 
 **Screenshot Example**
 
@@ -155,7 +156,7 @@ This stores the MQTT message from the device.
 
 
 Example message:
-```json linenums="1"
+```json
 {
   "PulseTime1": {
     "Set": 0,
@@ -187,7 +188,7 @@ Here we build a list contains all the device which we want to use with `Pulsetim
 
 This automation is triggered immediately after you have selected a new device form the drop down list.
 
-```yaml linenums="1"
+```yaml
 trigger:
   - platform: state
     entity_id: input_select.timer_set
@@ -195,7 +196,7 @@ trigger:
 
 #### Action
 
-```yaml linenums="1"
+```yaml
 action:
   - service: input_text.set_value
     target:
@@ -226,8 +227,9 @@ The trigger is really simple: this automation is triggered when you select anoth
 
 We have to create a `mapper` to know which topic is mapped to the selected device. This was the hardest part of the whole project, figure out how to create relation between the selected device name and the topic to which we send messages. You may think it would be easier if I used the name of the device in the topic instead of the MAC address. But no. I have some 4CH sonoff device, and in this case the we have different `Pulstime` values for each channel. (`Pulsetime1, Pulsetime2 . . .`) So we need exact match between the selected equipment  (switch) and the device plus the channel number. This `mapper` was the best solution I could find.
 
-!!! caution
-    You have to specify the exact text here which you entered in the `input_select` helpers (case sensitive and check the leading and trailing white spaces twice)
+> **Caution**
+>
+> You have to specify the exact text here which you entered in the `input_select` helpers (case sensitive and check the leading and trailing white spaces twice)
 
 So the `input_text.pulsetimeactualmac` will be either one of the topic or `UNKNOWN` if no mapper found.
 
@@ -260,7 +262,7 @@ Let's see how we handle the received message.
 
 #### Trigger
 
-```yaml linenums="1"
+```yaml
 trigger:
   - platform: mqtt
     topic: sonoff/+/stat/RESULT
@@ -269,9 +271,10 @@ trigger:
 
 We subsribed for the `sonoff/+/stat/RESULT` topic. 
 
-!!! info
-    If you need explanation about what the `+` sign means please visit this site: [https://www.hivemq.com/blog/mqtt-essentials-part-5-mqtt-topics-best-practices/](https://www.hivemq.com/blog/mqtt-essentials-part-5-mqtt-topics-best-practices/)  
-    With one world: single-level wild card.
+> **Info**
+>
+> If you need explanation about what the `+` sign means please visit this site: [https://www.hivemq.com/blog/mqtt-essentials-part-5-mqtt-topics-best-practices/](https://www.hivemq.com/blog/mqtt-essentials-part-5-mqtt-topics-best-practices/)
+> With one world: single-level wild card.
 
 Ok. But we have a problem. Tasmota may publish other result messages than `Pulsetime`. For example when a light turned on or off. Example:
 
@@ -292,19 +295,29 @@ This will cause error when we try to parese the json... I want to explain what I
 
 As we discussed earlier we need the actual pulsetime from the device/channel. We can parse the JSON like this:
 
-```bash title="Command"
+**Command**
+
+```bash
 echo -n '{"PulseTime1":{"Set":0,"Remaining":0}}' | jq -r '.PulseTime1.Set'
 ```
-```text title="Output"
+
+**Output**
+
+```text
 0
 ```
 
 But what happens with the `{"POWER4":"OFF"}` message:
 
-```bash title="Command"
+**Command**
+
+```bash
 echo -n '{"POWER4":"OFF"}' | jq -r '.PulseTime1.Set'
 ```
-```text title="Output"
+
+**Output**
+
+```text
 null
 ```
 
@@ -313,7 +326,7 @@ We got a big `null`. To avoid error or warn messages in the Home Assistant log w
 
 #### Conditions
 
-```yaml linenums="1"
+```yaml
 condition:
   - condition: template
     value_template: '{{ ''PulseTime'' in  trigger.payload }}'
@@ -332,7 +345,7 @@ You selected the "Kitchen Spot" from the drop down list. The `input_number.pulse
 
 #### Actions
 
-```yaml linenums="1"
+```yaml
 action:
   - service: input_number.set_value
     target:
@@ -381,7 +394,7 @@ The first action set the value of `input_number.pulseTimeActualValue` helper. Bu
 
 
 Maybe this block have to be mentioned, as well:
-```yaml linenums="1"
+```yaml
         {% if  pulseTime != 'notset' %}
           {% if  pulseTime == 0 %}
             0
@@ -393,8 +406,9 @@ Maybe this block have to be mentioned, as well:
 
 This all magic because of this behaviour:
 
-!!! quota
-    112..64900 = set PulseTime for Relay<x>, offset by 100, in 1 second increments. Add 100 to desired interval in seconds, e.g., PulseTime 113 = 13 seconds and PulseTime 460 = 6 minutes (i.e., 360 seconds)
+> **Quote**
+>
+> 112..64900 = set PulseTime for Relay<x>, offset by 100, in 1 second increments. Add 100 to desired interval in seconds, e.g., PulseTime 113 = 13 seconds and PulseTime 460 = 6 minutes (i.e., 360 seconds)
 
 * If we get `0` it means `0` --> PulseTime is disabled
 * If we get for example `160`  it means `160 - 100=60` seconds (1min).
@@ -409,7 +423,7 @@ Now we have only one Automation left to discuss. Everything we did before is use
 
 #### Trigger
 
-```yaml linenums="1"
+```yaml
 trigger:
   - platform: state
     entity_id: input_number.number
@@ -420,7 +434,7 @@ Simple trigger: when a new value is set. I think no explanation is required.
 
 #### Action
 
-```yaml linenums="1"
+```yaml
 action:
   - service: mqtt.publish
     data:
@@ -449,8 +463,9 @@ What does `{% if timer == 100 %}`  mean?
 If you set the PulseTime value to zero (disable pulsetime): `0 * 60 + 100 = 100`  
 That's why we need to specially handle the `100` value.
 
-??? quota
-    112..64900 = set PulseTime for Relay<x>, offset by 100, in 1 second increments. Add 100 to desired interval in seconds, e.g., PulseTime 113 = 13 seconds and PulseTime 460 = 6 minutes (i.e., 360 seconds)
+> **Quote**
+>
+> 112..64900 = set PulseTime for Relay<x>, offset by 100, in 1 second increments. Add 100 to desired interval in seconds, e.g., PulseTime 113 = 13 seconds and PulseTime 460 = 6 minutes (i.e., 360 seconds)
 
 Download entire `yaml`: [hass-automation-setnew.yaml](https://github.com/jvincze84/jvincze84.github.io/blob/master/docs/files/hass-automation-setnew.yaml)
 
@@ -461,12 +476,13 @@ Download entire `yaml`: [hass-automation-setnew.yaml](https://github.com/jvincze
 
 Ok we are almost done. Only two part we have to mention. Do you remember the "PulseTime Set New" and "Check Debug" buttons (Fig 1 / 4 and 5)? 
 
-!!! hint
-    I don't provide download link to scripts, because the entire scripts are copied here.
+> **Hint**
+>
+> I don't provide download link to scripts, because the entire scripts are copied here.
 
 ### PulseTime Set New
 
-```yaml linenums="1"
+```yaml
 alias: PulseTime Set New
 sequence:
   - service: mqtt.publish
@@ -488,7 +504,7 @@ I think every part of this script is discussed earlier and I don't want to repea
 
 ### Check Debug
 
-```yaml linenums="1"
+```yaml
 sequence:
   - service: mqtt.publish
     data:
@@ -506,7 +522,7 @@ Simply publish to topic stored in `input_text.pulsetimeactualmac` helper.
 
 For your convenience  I share the dashboard I use (Fig 1). Here you can check how each components are used.
 
-```yaml linenums="1"
+````yaml
 title: Otthon
 views:
   - title: Timer
@@ -560,7 +576,7 @@ views:
           {{ states('input_text.pulsetimeactualmac').split('/')[1] }}
           ```
         title: Debug
-```
+````
 
 ## Summary
 

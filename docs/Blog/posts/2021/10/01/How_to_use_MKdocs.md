@@ -40,8 +40,34 @@ I do know that "Material for MkDocs" have official Docker image, but I like to u
 
 ### Dockerfile & Build
 
-```dockerfile title='<a href="https://raw.githubusercontent.com/jvincze84/jvincze84.github.io/master/docs/files/Dockerfile" target="_blank">Click Here For Raw Source</a>' linenums="1"
---8<-- "docs/files/Dockerfile"
+**[Click Here For Raw Source](https://raw.githubusercontent.com/jvincze84/jvincze84.github.io/master/docs/files/Dockerfile)**
+
+```dockerfile
+FROM python:3-alpine
+
+ARG USER=1001
+
+RUN adduser -h /usr/src/mkdocs -D -u $USER mkdocs \
+&& apk add bash \
+&& apk add git 
+
+ENV PATH="${PATH}:/usr/src/mkdocs/.local/bin"
+
+USER mkdocs
+RUN mkdir -p /usr/src/mkdocs/build
+WORKDIR /usr/src/mkdocs/build
+
+RUN pip install --upgrade pip
+
+RUN pip install pymdown-extensions \
+&& pip install mkdocs \
+&& pip install mkdocs-material \
+&& pip install mkdocs-rtd-dropdown \
+&& pip install mkdocs-git-revision-date-plugin \
+&& pip install mkdocs-git-revision-date-localized-plugin
+
+
+ENTRYPOINT ["/usr/src/mkdocs/.local/bin/mkdocs"]
 ```
 
 
@@ -55,9 +81,9 @@ I do know that "Material for MkDocs" have official Docker image, but I like to u
 docker build -t exmaple-mkdocs:v1 --build-arg=USER=$(id -u) .
 ```
 
-!!! important
-    Docker container will be built using your local user id. This will help you to avoid permission deined when mounting local directory inside the container. 
-
+> **Important**
+>
+> Docker container will be built using your local user id. This will help you to avoid permission deined when mounting local directory inside the container.
 
 ### Usage Examples
 
@@ -80,9 +106,9 @@ This command will create the following initial files (inside the `/tmp/example` 
 ./mkdocs.yml
 ```
 
-!!! info
-    With  `-v` parameter you can mount one of your local directory inside the container (bind mount). So the running process iside the container will see your local direcotry `/tmp/example` as `bild`. (`-v /HOST-DIR:/CONTAINER-DIR`). If 'HOST-DIR' is omitted, Docker automatically creates the new volume on the host (default location: `/var/lib/docker/volumes`).
-
+> **Info**
+>
+> With  `-v` parameter you can mount one of your local directory inside the container (bind mount). So the running process iside the container will see your local direcotry `/tmp/example` as `bild`. (`-v /HOST-DIR:/CONTAINER-DIR`). If 'HOST-DIR' is omitted, Docker automatically creates the new volume on the host (default location: `/var/lib/docker/volumes`).
 
 * Get into the container
 ```bash
@@ -116,8 +142,74 @@ Every modification inside the `/tmp/example` directory immediately take effects,
 Configuring your MKDocs intstance basically means editing `mkdocs.yml`.
 
 You can see my current configuration below:
-```yaml title='<a href="https://raw.githubusercontent.com/jvincze84/jvincze84.github.io/master/docs/files/mkdocs.yml" target="_blank">Click Here For Raw Source</a>' linenums="1"
---8<-- "docs/files/mkdocs.yml"
+
+**[Click Here For Raw Source](https://raw.githubusercontent.com/jvincze84/jvincze84.github.io/master/docs/files/mkdocs.yml)**
+
+```yaml
+site_name: Vincze Janos Blog
+site_url: https://readthedocs.vinczejanos.info
+theme:
+    name: material
+    locale: en
+    custom_dir: overrides
+    features:
+      - navigation.tracking
+      - navigation.top
+      - search.suggest
+      - search.highlight
+      - search.suggest
+      - search.highlight
+    palette:
+      - scheme: default
+        toggle:
+          icon: material/toggle-switch-off-outline
+          name: Switch to dark mode
+      - scheme: slate
+        toggle:
+          icon: material/toggle-switch
+          name: Switch to light mode
+          primary: green
+          accent: ambe
+markdown_extensions:
+  - admonition
+  - toc:
+      permalink: true
+      toc_depth: 4
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.mark
+  - pymdownx.tilde
+  - pymdownx.details
+  - pymdownx.snippets  
+  - attr_list
+nav:
+  - "How I Built This Site?": 'How_I_Built_This_Site.md'
+  - "Tips And Tricks": 'Tips_And_Tricks.md'
+  - "Old Blog Conetent":
+    - "Collect Network Statistic With Telegraf & VNSTAT": 'old/Collect_Network_Statistic_With_Telegraf_Vnstat.md'
+    - "Iptables Examples": 'old/Iptables_Examples.md'
+    - "Nokia 6120c (BB5) Forgotten Security Code": 'old/Nokia_6120c_(bb5)_Forgotten_Security_Code.md'
+    - "Sonoff Relays With OpenHab And Tasmota Firmware": 'old/Sonoff_Relays_With_Openhab_And_Tasmota_Firmware.md'    
+    - "Raspberry & Orange PI":
+      - "Move root file system to USB storage (RPI2 & RPI3)": 'old/raspberry/Move_Root_File_System_To_Usb_Storage_(rpi2_&_Rpi3).md'
+      - "Raspberry PI 3 As Wifi Range Extender": 'old/raspberry/Raspberry_Pi_3_As_Wifi_Range_Extender.md'
+      - "Install OpenALPR on Raspberry PI 3 (Part 2)": 'old/raspberry/Install_Openalpr_On_Raspberry_Pi_3_part_2.md'
+    - "NodeMCU - LUA / ESP8266":
+      - "How To Unbrick ESP8266 (Blinking Blue Led)": 'old/nodemcu/How_To_Unbrick_Esp8266_blinking_Blue_Led.md'
+      - "Logging MQTT data (subscription) to MySQL with Shell Script": 'old/nodemcu/Logging_Mqtt_Data_(subscription)_To_Mysql_With_Shell_Script.md'
+    - "Linux Tutorials":
+      - "Install mps-youtube console based youtube player": 'old/linux/Install_Mps-youtube_Console_Based_Youtube_Player.md'
+      - "Create Your Own DynDns Service with Bind (Named)": 'old/linux/create_Your_Own_Dyndns_Service_With_Bind_named.md'
+extra_css:
+  - css/extra.css
+  - css/prism.css
+extra_javascript:
+  - js/prism.js
+extra:
+  disqus: shortname-jvincze-test
+  analytics:
+    provider: google
+    property: G-3LZJ7L57GQ
 ```
 
 I think there is nothing special in this configuration, but could be a good example. Every part of this file is very well documented on the officail Material and MKDocs website:
@@ -125,9 +217,9 @@ I think there is nothing special in this configuration, but could be a good exam
 * [https://www.mkdocs.org/user-guide/](https://www.mkdocs.org/user-guide/)
 * [https://squidfunk.github.io/mkdocs-material/](https://squidfunk.github.io/mkdocs-material/)
 
-!!! info
-    All the items in the `nav` section is relative to the `docs` directory. Example: `old/Iptables_Examples.md` is located at `/tmp/example/docs/old/Iptables_Examples.md`
-
+> **Info**
+>
+> All the items in the `nav` section is relative to the `docs` directory. Example: `old/Iptables_Examples.md` is located at `/tmp/example/docs/old/Iptables_Examples.md`
 
 I think the only thing to metion is my `extra.css` file.
 
@@ -154,8 +246,9 @@ pre[class*="language-"] {
 
 I know using `!important` is not the best things to do, but I'm not a web developer and I needed a 'quick and dirty solution'. Maybe later, if I have more time I will customise the mkdocs theme and leave `!important`.
 
-??? info
-    More about `!important`: [https://stackoverflow.com/questions/9245353/what-does-important-mean-in-css](https://stackoverflow.com/questions/9245353/what-does-important-mean-in-css). "Using !important has its purposes (though I struggle to think of them), but it's much like using a nuclear explosion to stop the foxes killing your chickens; yes, the foxes will be killed, but so will the chickens. And the neighborhood."
+> **Info**
+>
+> More about `!important`: [https://stackoverflow.com/questions/9245353/what-does-important-mean-in-css](https://stackoverflow.com/questions/9245353/what-does-important-mean-in-css). "Using !important has its purposes (though I struggle to think of them), but it's much like using a nuclear explosion to stop the foxes killing your chickens; yes, the foxes will be killed, but so will the chickens. And the neighborhood."
 
 * **md-grid (Material Theme)**
 
@@ -194,8 +287,9 @@ You can see that the line number from the left hand side of the lines are missin
 
 If you are done writing your docs, and `nav` section is properly configured in `mkdocs.yml` it's time to build your site. I will show three methods to publis the site.
 
-!!! important
-    `mkdocs serve` is absolutely not suitable for production. It's only purpose to help you developing the site, and watch real-time your modification.
+> **Important**
+>
+> `mkdocs serve` is absolutely not suitable for production. It's only purpose to help you developing the site, and watch real-time your modification.
 
 ### Build Site & Own Web Server
 
@@ -278,10 +372,15 @@ Finally click on the **Generate new token**, select the permissions you need and
 
 **Push your mkdocs root dir:**
 
-```bash title="Command"
+**Command**
+
+```bash
 ls -al
 ```
-```text title="Output"
+
+**Output**
+
+```text
 total 40
 drwxr-xr-x  7 root root 4096 Oct  9 14:34 .
 drwx------ 22 root root 4096 Oct  9 14:33 ..
@@ -303,10 +402,15 @@ git push -u origin master
 
 * **3. Push gh-pages**
 
-```bash title="Command"
+**Command**
+
+```bash
 docker run -it -v /root/test-delete/:/usr/src/mkdocs/build example-mkdocs:v2 gh-deploy
 ```
-```text title="Output"
+
+**Output**
+
+```text
 INFO     -  Cleaning site directory
 INFO     -  Building documentation to directory: /usr/src/mkdocs/build/site
 INFO     -  Documentation built in 1.04 seconds
@@ -349,10 +453,9 @@ But first you need to create a CNAME DNS record which points to "[username].gith
 
 ![Godaddy](/assets/images/de8abd46fe31f44a970d5128b301c877.png)
 
-!!! warning
-    Do not modify your custom domain directly on github.com; `mkdocs gh-deploy` will overwrite your config.
-
-
+> **Warning**
+>
+> Do not modify your custom domain directly on github.com; `mkdocs gh-deploy` will overwrite your config.
 
 ## Update The Site
 
@@ -360,10 +463,15 @@ If you want to update a page or add new pages you can follow these steps:
 
 **Clone your repository**
 
-```bash title="Command"
+**Command**
+
+```bash
 git clone https://github.com/jvincze84/jvincze84.github.io
 ```
-```text title="Output"
+
+**Output**
+
+```text
 Cloning into 'jvincze84.github.io'...
 remote: Enumerating objects: 850, done.
 remote: Counting objects: 100% (850/850), done.
@@ -373,21 +481,28 @@ Receiving objects: 100% (850/850), 16.09 MiB | 10.59 MiB/s, done.
 Resolving deltas: 100% (351/351), done.
 ```
 
-!!! info
-    If you want to save your git credentials run this command: `git config --global credential.helper store`
+> **Info**
+>
+> If you want to save your git credentials run this command: `git config --global credential.helper store`
 
 After you have done the neccessary modification (add/change page) push your changes:
 
-!!! warning
-    If you add a new page (.md) don't forget to add it to the `nav` section in mkdocs.yml
+> **Warning**
+>
+> If you add a new page (.md) don't forget to add it to the `nav` section in mkdocs.yml
 
 **push to git**
 
-```bash title="Command"
+**Command**
+
+```bash
 git add docs/How_to_use_MKdocs.md mkdocs.yml
 git commit -m 'Add new page : docs/How_to_use_MKdocs.md'
 ```
-```text title="Output"
+
+**Output**
+
+```text
 master 0949efa] Add new page : docs/How_to_use_MKdocs.md
  1 file changed, 25 insertions(+), 9 deletions(-)
 git push

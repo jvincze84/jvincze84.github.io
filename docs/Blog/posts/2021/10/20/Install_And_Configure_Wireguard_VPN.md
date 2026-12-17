@@ -28,8 +28,9 @@ But this article is not about Tailscale, but Wireguard.
 
 ## Install Wireguard
 
-!!! quote
-    WireGuard® is an extremely simple yet fast and modern VPN that utilizes state-of-the-art cryptography. It aims to be faster, simpler, leaner, and more useful than IPsec, while avoiding the massive headache. It intends to be considerably more performant than OpenVPN. WireGuard is designed as a general purpose VPN for running on embedded interfaces and super computers alike, fit for many different circumstances. Initially released for the Linux kernel, it is now cross-platform (Windows, macOS, BSD, iOS, Android) and widely deployable. It is currently under heavy development, but already it might be regarded as the most secure, easiest to use, and simplest VPN solution in the industry. 
+> **Quote**
+>
+> WireGuard® is an extremely simple yet fast and modern VPN that utilizes state-of-the-art cryptography. It aims to be faster, simpler, leaner, and more useful than IPsec, while avoiding the massive headache. It intends to be considerably more performant than OpenVPN. WireGuard is designed as a general purpose VPN for running on embedded interfaces and super computers alike, fit for many different circumstances. Initially released for the Linux kernel, it is now cross-platform (Windows, macOS, BSD, iOS, Android) and widely deployable. It is currently under heavy development, but already it might be regarded as the most secure, easiest to use, and simplest VPN solution in the industry.
 
 Official Web Page: [https://www.wireguard.com/install/](https://www.wireguard.com/install/)
 
@@ -43,9 +44,9 @@ Install Wireguard:
 apt-get install wireguard wireguard-tools qrencode
 ```
 
-!!! warning
-    Users with Debian releases older than Bullseye should enable backports.
-
+> **Warning**
+>
+> Users with Debian releases older than Bullseye should enable backports.
 
 You may want to check the official install doc if you have another system than Debian based OS: [https://www.wireguard.com/install/](https://www.wireguard.com/install/)
 
@@ -81,10 +82,16 @@ systemctl start wg-quick@wg0
 ```
 
 * Check The Interface
-```bash title="Command"
+
+**Command**
+
+```bash
 ifconfig wg0
 ```
-```text title="Ouptut"
+
+**Ouptut**
+
+```text
 wg0: flags=209<UP,POINTOPOINT,RUNNING,NOARP>  mtu 1420
         inet 10.9.0.1  netmask 255.255.255.255  destination 10.9.0.1
         unspec 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00  txqueuelen 1000  (UNSPEC)
@@ -97,7 +104,7 @@ wg0: flags=209<UP,POINTOPOINT,RUNNING,NOARP>  mtu 1420
 ## Create Peer (Client) Config
 
 ### Collect Things We Need
-```bash hl_lines="2 6 10 14" linenums="1"
+```bash
 # Private Key (Client)
 wg genkey
 iEypOx3Xt5HE++e5I5udO8oJ+bArSoEXqK3XvuvFeXo=
@@ -265,8 +272,9 @@ If you want to read about how Tailscale solve this kind of issue click on this l
 * **Peer2 (inside priv net)** AND **Peer3 (inside priv net)** are behind NAT. (Home network or your phone/tablet with mobile internet)
     - In the clients configuration we specify where to find the Server (`EndPoint`) and   `PersistentKeepalive` to update its ip address periodically.
 
-!!! info
-    The mentioned `EndPoint` and `PersistentKeepalive` settings go to the clients config not to the server's one.
+> **Info**
+>
+> The mentioned `EndPoint` and `PersistentKeepalive` settings go to the clients config not to the server's one.
 
 As we discussed earlier general peers may be behind CGN NAT, or inside your home network, or even could be your mobile phone with mobile internet connection. These peers don't have static, public IP addresses. Of course you can open port on your firewall and set up NAT, use dynamic DNS, etc., but **Wireguard check DNS record only when it starts**. Every time your router gets a new public ip address you should trigger Wireguard restart.  
 This situation could not be  solved easily, and this is where Tailscale comes to the picture. If all of your peers are behind NAT you should use Tailscale instead of Wireguard. You probably won't find any other good and **stable** solution. 
@@ -312,17 +320,17 @@ We haven't talk about two important things:
 
 * **`Interface` / `Address`**
 
-!!! quote 
-    The Address setting is the virtual address of the local WireGuard peer. It’s the IP address of the virtual network interface that WireGuard sets up for the peer;     and as such you can set it to whatever you want (whatever makes sense for the virtual WireGuard network you’re building).    
-    
-    Like with other network interfaces, the IP address for a WireGuard interface is defined with a network prefix, which tells the local host what other IP addresses     are available on the same virtual subnet as the interface. In the above example, this prefix is /32 (which generally is a safe default for a WireGuard interface).         If we set it to /24, that would indicate to the local host that other addresses in the same /24 block as the address itself (10.0.0.0 to 10.0.0.255) are routable     through the interface.
-
-
+> **Quote**
+>
+> The Address setting is the virtual address of the local WireGuard peer. It’s the IP address of the virtual network interface that WireGuard sets up for the peer;     and as such you can set it to whatever you want (whatever makes sense for the virtual WireGuard network you’re building).
+>
+> Like with other network interfaces, the IP address for a WireGuard interface is defined with a network prefix, which tells the local host what other IP addresses     are available on the same virtual subnet as the interface. In the above example, this prefix is /32 (which generally is a safe default for a WireGuard interface).         If we set it to /24, that would indicate to the local host that other addresses in the same /24 block as the address itself (10.0.0.0 to 10.0.0.255) are routable     through the interface.
 
 * **`Peer` / `AllowedIPs`**
 
-!!! quote 
-    Is the set of IP addresses the local host should route to the remote peer through the WireGuard tunnel. This setting tells the local host what goes in tunnel.
+> **Quote**
+>
+> Is the set of IP addresses the local host should route to the remote peer through the WireGuard tunnel. This setting tells the local host what goes in tunnel.
 
 Example: `AllowedIPs = 10.8.0.0/24,192.168.100.0/24`
 
@@ -348,7 +356,7 @@ Read more:
 
 ### WireGuard Server
 
-![WG-Server-Diagram.jpg](/assets/images/WG-Server-Diagram.jpg){ width="740" }
+![WG-Server-Diagram.jpg](/assets/images/WG-Server-Diagram.jpg)
 
 * Match the colors: Config and the element have the same color. Example green peer config text goes to the green client.
 * The "Cloud" pictogram means the public Internet.
@@ -377,12 +385,13 @@ Disatvantages:
 
 * You need a server on the public internet (VPS). There are a lot of cheap VPS provider, so if you willing to pay for a VPS you can easily find one even under $5. (Be carefully, most VPS provider limit the bandwidth.)
 
-!!! tip
-    Connection could work without `PersistentKeepAlive` as well. BUT, the tunnel will only be establish after the client send at least one package to the other peer.
+> **Tip**
+>
+> Connection could work without `PersistentKeepAlive` as well. BUT, the tunnel will only be establish after the client send at least one package to the other peer.
 
 ### Dynamic DNS
 
-![WG-DynDNS.jpg](/assets/images/WG-DynDNS.jpg){ width="740" }
+![WG-DynDNS.jpg](/assets/images/WG-DynDNS.jpg)
 
 * Network Address Translation is set on your home router
     - Incomming connection to 55870 goes to Client1
@@ -400,7 +409,7 @@ Disatvantages:
 
 ### Wireguard Gateway
 
-![WG-Gateway.jpg](/assets/images/WG-Gateway.jpg){ width="740" }
+![WG-Gateway.jpg](/assets/images/WG-Gateway.jpg)
 
 * Moblie client can access the entire private home network through  the VPN gateway.
     - This means that traffic from the mobile client to the `172.16.0.0/22` first goes to the WG Gateway over the VPN tunnel. After the `iptables` rule (masquerade) applied the package reaches the target machine via the physical home network. 
@@ -425,13 +434,70 @@ Disatvantages:
 
 First let see the script:
 
-```json title='<a href="https://raw.githubusercontent.com/jvincze84/jvincze84.github.io/master/docs/files/wg-sciprt.sh" target="_blank">Click Here For Raw Source</a>' linenums="1"
---8<-- "docs/files/wg-sciprt.sh"
+**[Click Here For Raw Source](https://raw.githubusercontent.com/jvincze84/jvincze84.github.io/master/docs/files/wg-sciprt.sh)**
+
+```json
+#!/bin/bash
+  
+VPN_IP_ADDRESS="10.8.0"
+PRIVATE_KEY=$( wg genkey )
+PUBLIC_KEY=$( echo $PRIVATE_KEY | wg pubkey )
+NEXT_IP_ADDR=$( cat /etc/wireguard/clients/ip.txt )
+
+PUBLIC=$( cat ../wg0.conf | tr -d ' ' | grep -oP '(?<=PrivateKey=).*[^$]' | wg pubkey )
+PRESHARED=$( wg genpsk )
+
+read -p 'Config Name (peername): ' peername
+peer=$( echo $peername | tr '[:upper:]' '[:lower:]' | tr -d ' ' )
+
+read -p 'Endpoint (leave blank for 23.88.60.51:51820): ' ENDPOINT
+ENDPOINT="${ENDPOINT:-23.88.60.51:51820}"
+
+PUBLIC=$( cat ../wg0.conf | tr -d ' ' | grep -oP '(?<=PrivateKey=).*[^$]' | wg pubkey )
+PRESHARED=$( wg genpsk )
+
+cat <<EOF > $peer.conf
+#:${PUBLIC_KEY},${VPN_IP_ADDRESS}.${NEXT_IP_ADDR},${peer}
+[Interface]
+Address = ${VPN_IP_ADDRESS}.${NEXT_IP_ADDR}/32
+ListenPort = 51820
+PrivateKey = ${PRIVATE_KEY}
+#DNS = 1.1.1.1
+
+[Peer]
+PublicKey = ${PUBLIC}
+PresharedKey = ${PRESHARED}
+EndPoint=${ENDPOINT}
+PersistentKeepalive = 25
+AllowedIPs = ${VPN_IP_ADDRESS}.0/24
+EOF
+
+qrencode -t ansiutf8 < $peer.conf
+
+echo "==================== wg0 config change: ===================="
+cat <<EOF 
+
+[Peer] # Config File: $peer.conf
+PublicKey = ${PUBLIC_KEY}
+PresharedKey = ${PRESHARED}
+PersistentKeepalive = 25
+AllowedIPs = ${VPN_IP_ADDRESS}.${NEXT_IP_ADDR}/32
+
+EOF
+
+((NEXT_IP_ADDR=NEXT_IP_ADDR+1))
+echo $NEXT_IP_ADDR >/etc/wireguard/clients/ip.txt
+
+echo "==================== Client Config ===================="
+cat $peer.conf
+
+echo
+echo -e  "Run command to reload Wireguard: \nwg syncconf wg0 <(wg-quick strip wg0)"
 ```
 
 ### Configuration
 
-* ==This script generate only the clients configurations, the server config must be manually created.==
+* **This script generate only the clients configurations, the server config must be manually created.**
 * Put this script to `/etc/wireguard/clients` on the VPN server and run it from this directory (`./script-name.sh`). 
 * Modify **line 3** to change your VPN IP address range. Only `/24` is supported! 
 * Initialize the first client IP address by running `echo -n 2 >/etc/wireguard/clients/ip.txt` command.
@@ -440,12 +506,11 @@ First let see the script:
     - **Line 23** (Interface/Address): You can change the subnet bits (default: `/32`).
     - **Line 25** : Change the listen port of the client, if you don't like the `51820`.
 
-!!! caution
-    Do not forget to enable Linux IP forwarding! Check: `cat /proc/sys/net/ipv4/ip_forward`  
-    Enable: `sysctl -w net.ipv4.ip_forward=1`  
-    Apply the change: `sysctl -p`
-
-    
+> **Caution**
+>
+> Do not forget to enable Linux IP forwarding! Check: `cat /proc/sys/net/ipv4/ip_forward`
+> Enable: `sysctl -w net.ipv4.ip_forward=1`
+> Apply the change: `sysctl -p`
 
 ### Generate The Server Config
 
@@ -466,7 +531,7 @@ cp /tmp/wg0.conf /etc/wireguard
 ```
 ### Generate Your First Peer
 
-```text hl_lines="1 2" linenums="1"
+```text
 cd /etc/wireguard/clients
 ./generate.sh 
 Config Name (peername): test-peer01
@@ -608,9 +673,9 @@ export PRESHARED_23=$( wg genpsk )
 | Peer3           |10.22.0.2/32      |10.22.0.2/32      |X                  |
 
 
-!!! info
-    You can skip the usage of the pre-shared key. It adds extra security, but not mandatory.
-
+> **Info**
+>
+> You can skip the usage of the pre-shared key. It adds extra security, but not mandatory.
 
 **Peer1**
 

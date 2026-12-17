@@ -1,10 +1,11 @@
 # Iptables Examples
 
-!!! caution
-    **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.  
-    Some of the links and references may be broken or lead to non existing pages.  
-    Please use this docs carefully. Most of the information here now is only for reference or example!
-    
+> **Caution**
+>
+> **This page has been updated a long time ago.**  Information found here could be outdated and may lead to missconfiguration.
+> Some of the links and references may be broken or lead to non existing pages.
+> Please use this docs carefully. Most of the information here now is only for reference or example!
+
 ## Clear All Rules
 The following commands will completely clear all your rules (and ACCEPT everything).
 
@@ -42,7 +43,7 @@ IP address: `192.168.100.1`, Network: `192.168.100.0/24`
   * `172.20.18.4`
   * `172.20.18.5`
 
-==Picture:==
+**Picture:**
 <iframe src="https://drive.google.com/file/d/14VLenZ6yAbd9rQIJzTMbTCO508mhZLdW/preview" width="640" height="480"></iframe>
 
 
@@ -55,10 +56,16 @@ So there are three different network:
 * 172.20.18.0/24
 
 First we have to determine on which ports the NVR listens. 
-```bash title="Command"
+
+**Command**
+
+```bash
 nmap 192.168.100.4
 ```
-```text title="Output"
+
+**Output**
+
+```text
 
 Starting Nmap 7.40 ( https://nmap.org ) at 2018-11-07 10:30 UTC
 Nmap scan report for 192.168.100.4
@@ -123,9 +130,10 @@ iptables -t nat -A PREROUTING -i tun0 -p tcp --dport 8888 -j DNAT --to 192.168.1
 iptables -t nat -A PREROUTING -i tun0 -p tcp --dport 5000 -j DNAT --to 192.168.100.4:5000
 ```
 
-!!! important
-    This will enable all traffic, and completely turn the firewall off.
-    NOT recommended if you do not have any other firewall in your network and/or your device has public IP address.
+> **Important**
+>
+> This will enable all traffic, and completely turn the firewall off.
+> NOT recommended if you do not have any other firewall in your network and/or your device has public IP address.
 
 And what about the cameras? 
 Rules for a camera:
@@ -303,7 +311,7 @@ change default policy:
 # iptables -P OUTPUT DROP			// change OUTPUT chain policy to DROP
 # iptables -P FORWARD DROP			// change FORWARD chain policy to DROP
 ```
-==Reference:== [iptables-quick-command-list/](http://raynux.com/blog/2009/04/15/iptables-quick-command-list/)
+**Reference:** [iptables-quick-command-list/](http://raynux.com/blog/2009/04/15/iptables-quick-command-list/)
 
 
 
