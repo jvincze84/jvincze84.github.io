@@ -1,6 +1,6 @@
 Proba
 
-> [!WARNING]
+> [!INFO]
 > sfsdfsd
 > fsdfsd
 
